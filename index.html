@@ -11,15 +11,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=17">
   <link rel="icon" href="assets/favicon.png" type="image/png">
 </head>
 <body class="page-home">
   <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="i-fries" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M8 10.2h8l-.8 9.3H8.8z"/>
-      <path d="M10 10.2V6.4M12 10.2V4.6M14.2 10.2V6.2"/>
-      <path d="M9.2 14h5.6"/>
+    <symbol id="i-fries" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4.6 10.3Q12 13.5 19.4 10.3L17.4 20.2Q12 21.1 6.6 20.2Z"/>
+      <path d="M6.0 10.7L4.9 5.5 6.7 5.1 7.7 11.4"/>
+      <path d="M9.3 11.7L9.0 3.7 10.9 3.7 11.0 11.9"/>
+      <path d="M12.7 11.9L12.9 3.7 14.8 3.7 14.4 11.7"/>
+      <path d="M16.0 11.4L17.0 5.1 18.8 5.5 17.7 10.7"/>
     </symbol>
     <symbol id="i-snow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <path d="M10 4l2 1l2 -1"/>
@@ -50,9 +52,12 @@
       <path d="M12 19c1.8-1.5 1.8-2.8 0-4.2s-1.8-2.7 0-4.2 1.8-2.7 0-4.2"/>
       <path d="M17 19c1.8-1.5 1.8-2.8 0-4.2s-1.8-2.7 0-4.2 1.8-2.7 0-4.2"/>
     </symbol>
-    <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M5 17c1.5-8 8-12.5 15-13.2-1 7.2-5.2 12-14 13.6"/>
-      <path d="M8.5 15.5c2.2-2.2 5-4.2 8.2-5.4"/>
+    <symbol id="i-potato" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4.5 14.2c-.8-3.4 2.1-6.5 5.6-7.6 2.8-.9 4.5-2.1 7.2-1.4 2.5.7 3.8 3.1 3.2 5.9-.5 2.4-2.1 4.4-4.5 5.9-2.8 1.7-6.4 2.4-9.1 1.1-1.4-.7-2-2.1-2.4-3.9z"/>
+      <path d="M8.4 11.3c.7-.4 1.5-.4 2.1 0"/>
+      <path d="M14.2 8.8c.6-.4 1.3-.3 1.8.1"/>
+      <path d="M12.1 14.5c.7-.4 1.4-.3 2 .1"/>
+      <path d="M9.4 14.7h.01M16.3 12.2h.01"/>
     </symbol>
     <symbol id="i-chef" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <path d="M7.5 13.5V19h9v-5.5"/>
@@ -68,6 +73,12 @@
     <symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9"/>
       <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+      <path d="M6 6l12 12M18 6l-12 12"/>
+    </symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 4h5v5M9 20H4v-5M20 4l-6 6M4 20l6-6"/>
     </symbol>
     <symbol id="i-logo" viewBox="0 0 122 66" fill="currentColor">
 <g transform="translate(1.00 61.18) scale(0.07428 -0.07428)">
@@ -113,8 +124,11 @@
   <main>
     <section class="hero" id="inicio">
       <div class="hero-media">
-        <video class="hero-video" autoplay muted loop playsinline poster="assets/images/hero-poster.jpg" aria-label="Papas fritas cayendo en el cartón de GG Global Foods">
-          <source src="assets/video/hero.mp4" type="video/mp4">
+        <video class="hero-video hero-video-loop" muted loop playsinline preload="auto" poster="assets/images/hero-poster.jpg" aria-hidden="true">
+          <source src="assets/video/hero-loop.mp4?v=2" type="video/mp4">
+        </video>
+        <video class="hero-video hero-video-intro" autoplay muted playsinline poster="assets/images/hero-poster.jpg" aria-label="Papas fritas cayendo en el cartón de GG Global Foods">
+          <source src="assets/video/hero-intro.mp4" type="video/mp4">
         </video>
         <div class="hero-shade" aria-hidden="true"></div>
       </div>
@@ -181,7 +195,7 @@
         <ul class="features">
           <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-fries"/></svg><span>Corte largo y uniforme</span></li>
           <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-steam"/></svg><span>Textura crujiente</span></li>
-          <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg><span>Sabor a papa</span></li>
+          <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-potato"/></svg><span>Sabor a papa</span></li>
           <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-chef"/></svg><span>Ideales para distintas preparaciones</span></li>
         </ul>
       </div>
@@ -190,37 +204,92 @@
     <section class="section-cream inspire" id="inspiracion">
       <div class="wrap">
         <div class="inspire-top">
-          <div class="circle-frame">
-            <img class="circle-photo" src="assets/images/inspiracion-canasta.jpg" alt="Canasta roja con papas fritas al aire">
-          </div>
+          <img class="shot inspire-photo" src="assets/images/inspiracion-canasta.jpg" alt="Canasta roja con papas fritas al aire">
           <div>
             <p class="eyebrow eyebrow-red">¿QUÉ SE TE ANTOJA HOY?</p>
             <h2 class="section-title">Un producto,<br><span class="name accent">mil posibilidades.<i class="tick tick-a"></i><i class="tick tick-b"></i></span></h2>
             <p class="measure">Con hamburguesas, carnes, queso fundido o tu salsa favorita. Las papas las ponemos nosotros, el resto queda en manos de tu cocina.</p>
-            <div class="carousel" data-carousel>
-              <div class="carousel-row">
-                <button class="carousel-btn carousel-prev" type="button" data-carousel-prev aria-label="Anterior">
-                  <svg class="icon" aria-hidden="true" style="transform:scaleX(-1)"><use href="#i-arrow"/></svg>
-                </button>
-                <ul class="carousel-track">
-                  <li class="slide"><img src="assets/images/inspiracion-01.jpg" alt="Hamburguesas y papas."></li>
-                  <li class="slide"><img src="assets/images/inspiracion-02.jpg" alt="Carnes y acompañantes."></li>
-                  <li class="slide"><img src="assets/images/inspiracion-03.jpg" alt="Papas con toppings."></li>
-                  <li class="slide"><img src="assets/images/inspiracion-04.jpg" alt="Papas para compartir."></li>
-                </ul>
-                <button class="carousel-btn carousel-next" type="button" data-carousel-next aria-label="Siguiente">
-                  <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
-                </button>
-              </div>
+            <p class="inspire-hint">Explora ideas para tu menú y haz clic en cualquier plato para verlo en detalle.</p>
+          </div>
+        </div>
+
+        <div class="inspire-gallery" data-carousel data-visible="4">
+          <div class="inspire-gallery-head">
+            <h3 class="inspire-gallery-title">Ideas con nuestras papas</h3>
+            <div class="inspire-arrows">
+              <button class="carousel-btn carousel-prev" type="button" data-carousel-prev aria-label="Anterior">
+                <svg class="icon" aria-hidden="true" style="transform:scaleX(-1)"><use href="#i-arrow"/></svg>
+              </button>
+              <button class="carousel-btn carousel-next" type="button" data-carousel-next aria-label="Siguiente">
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </button>
             </div>
           </div>
+          <ul class="carousel-track inspire-track">
+            <li class="slide">
+              <button class="gallery-card" type="button" data-gallery-item data-caption="Hamburguesas clásicas">
+                <img src="assets/images/inspiracion-01.jpg" alt="Hamburguesa con queso y papas fritas doradas">
+                <span class="gallery-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+                <span class="gallery-caption">Hamburguesas clásicas</span>
+              </button>
+            </li>
+            <li class="slide">
+              <button class="gallery-card" type="button" data-gallery-item data-caption="Cortes a la parrilla">
+                <img src="assets/images/inspiracion-02.jpg" alt="Carne a la parrilla con papas fritas">
+                <span class="gallery-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+                <span class="gallery-caption">Cortes a la parrilla</span>
+              </button>
+            </li>
+            <li class="slide">
+              <button class="gallery-card" type="button" data-gallery-item data-caption="Cheddar y tocineta">
+                <img src="assets/images/inspiracion-03.jpg" alt="Papas fritas con queso cheddar fundido y tocineta">
+                <span class="gallery-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+                <span class="gallery-caption">Cheddar y tocineta</span>
+              </button>
+            </li>
+            <li class="slide">
+              <button class="gallery-card" type="button" data-gallery-item data-caption="Ración para compartir">
+                <img src="assets/images/inspiracion-04.jpg" alt="Bowl grande de papas fritas para compartir">
+                <span class="gallery-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+                <span class="gallery-caption">Ración para compartir</span>
+              </button>
+            </li>
+            <li class="slide">
+              <button class="gallery-card" type="button" data-gallery-item data-caption="Alitas y tenders">
+                <img src="assets/images/inspiracion-05.jpg" alt="Alitas y tiras de pollo crujientes con papas fritas y salsas">
+                <span class="gallery-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+                <span class="gallery-caption">Alitas y tenders</span>
+              </button>
+            </li>
+            <li class="slide">
+              <button class="gallery-card" type="button" data-gallery-item data-caption="Pepitos y gourmet">
+                <img src="assets/images/inspiracion-06.jpg" alt="Pepito de carne con queso acompañado de papas fritas">
+                <span class="gallery-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+                <span class="gallery-caption">Pepitos y gourmet</span>
+              </button>
+            </li>
+            <li class="slide">
+              <button class="gallery-card" type="button" data-gallery-item data-caption="Salchipapas especiales">
+                <img src="assets/images/inspiracion-07.jpg" alt="Salchipapas con salchichas a la plancha, queso y salsas">
+                <span class="gallery-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+                <span class="gallery-caption">Salchipapas especiales</span>
+              </button>
+            </li>
+            <li class="slide">
+              <button class="gallery-card" type="button" data-gallery-item data-caption="Parmesano y hierbas">
+                <img src="assets/images/inspiracion-08.jpg" alt="Papas fritas con queso parmesano rallado, hierbas y alioli">
+                <span class="gallery-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+                <span class="gallery-caption">Parmesano y hierbas</span>
+              </button>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
 
     <section class="band cta" id="distribucion">
       <svg class="wave wave-top" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0h1440v14C1200 46 980 8 720 22 460 36 220 8 0 30V0z"/></svg>
-      <img class="cta-fries" src="assets/images/cta-fries.png" alt="">
+      <img class="cta-fries" src="assets/images/hero-carton.png" alt="Cartón de papas fritas GG Global Foods">
       <div class="wrap cta-grid">
         <h2>Hagamos negocios.<br>Tus próximas papas<br>pueden ser <span class="accent">GG.</span></h2>
         <div>
@@ -238,6 +307,10 @@
   </main>
 
   <footer class="site-footer">
+    <svg class="wave wave-top" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0h1440v14C1200 46 980 8 720 22 460 36 220 8 0 30V0z"/></svg>
+    <img class="footer-fries" src="assets/images/footer-fries.png" alt="" aria-hidden="true">
+    <img class="footer-fries-left" src="assets/images/footer-fries-left.png" alt="" aria-hidden="true">
+    <img class="footer-fries-mid" src="assets/images/footer-fries-mid.png" alt="" aria-hidden="true">
     <div class="wrap footer-grid">
       <div class="footer-brand">
         <a class="logo" href="index.html#inicio">
@@ -270,9 +343,31 @@
     </div>
     <div class="wrap legal">
       <p>© 2026 GG Global Foods. Todos los derechos reservados.</p>
-      <p>Diseñado y desarrollado por Untitled Tech Company.</p>
+      <p>Powered with 💜 by <a href="https://www.untitledtechcompany.io/" target="_blank" rel="noopener noreferrer">Untitled Tech Company</a></p>
     </div>
   </footer>
-  <script src="js/main.js"></script>
+  <dialog class="gallery-modal" id="gallery-modal" aria-label="Vista ampliada de inspiración">
+    <div class="gallery-modal-frame">
+      <button class="video-modal-close" type="button" data-gallery-close aria-label="Cerrar imagen">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+      <img class="gallery-modal-img" src="" alt="">
+      <div class="gallery-modal-bar">
+        <div>
+          <strong class="gallery-modal-caption" data-gallery-caption></strong>
+          <span class="gallery-modal-count" data-gallery-count></span>
+        </div>
+        <div class="gallery-modal-nav">
+          <button class="carousel-btn" type="button" data-gallery-prev aria-label="Imagen anterior">
+            <svg class="icon" aria-hidden="true" style="transform:scaleX(-1)"><use href="#i-arrow"/></svg>
+          </button>
+          <button class="carousel-btn" type="button" data-gallery-next aria-label="Imagen siguiente">
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <script src="js/main.js?v=17"></script>
 </body>
 </html>

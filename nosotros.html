@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=17">
   <link rel="icon" href="assets/favicon.png" type="image/png">
 </head>
 <body class="page-nosotros">
@@ -41,6 +41,12 @@
       <path d="M6.2 17.5a5.8 5.8 0 0 1 11.6 0"/>
       <path d="M12 7.2V5.2"/>
       <path d="M10.6 5.2h2.8"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+      <path d="M8 5.5v13l10.5-6.5z"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+      <path d="M6 6l12 12M18 6l-12 12"/>
     </symbol>
   </svg>
 
@@ -131,13 +137,22 @@
         </div>
         <ul class="carousel-track work-track">
           <li class="slide">
-            <video src="assets/video/proceso-seleccion.mp4" poster="assets/images/proceso-seleccion.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Selección de papas en la línea de la planta"></video>
+            <button class="video-trigger" type="button" data-video-modal aria-label="Reproducir video: Selección de papas en la línea de la planta">
+              <video src="assets/video/proceso-seleccion.mp4" poster="assets/images/proceso-seleccion.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+              <span class="video-badge" aria-hidden="true"><svg class="icon"><use href="#i-play"/></svg></span>
+            </button>
           </li>
           <li class="slide">
-            <video src="assets/video/proceso-freidora.mp4" poster="assets/images/proceso-freidora.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Freidora industrial con papas en aceite"></video>
+            <button class="video-trigger" type="button" data-video-modal aria-label="Reproducir video: Freidora industrial con papas en aceite">
+              <video src="assets/video/proceso-freidora.mp4" poster="assets/images/proceso-freidora.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+              <span class="video-badge" aria-hidden="true"><svg class="icon"><use href="#i-play"/></svg></span>
+            </button>
           </li>
           <li class="slide">
-            <video src="assets/video/proceso-empaque.mp4" poster="assets/images/proceso-empaque.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Empaque de las bolsas de papas congeladas"></video>
+            <button class="video-trigger" type="button" data-video-modal aria-label="Reproducir video: Empaque de las bolsas de papas congeladas">
+              <video src="assets/video/proceso-empaque.mp4" poster="assets/images/proceso-empaque.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+              <span class="video-badge" aria-hidden="true"><svg class="icon"><use href="#i-play"/></svg></span>
+            </button>
           </li>
         </ul>
       </div>
@@ -163,6 +178,10 @@
   </main>
 
   <footer class="site-footer">
+    <svg class="wave wave-top" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0h1440v14C1200 46 980 8 720 22 460 36 220 8 0 30V0z"/></svg>
+    <img class="footer-fries" src="assets/images/footer-fries.png" alt="" aria-hidden="true">
+    <img class="footer-fries-left" src="assets/images/footer-fries-left.png" alt="" aria-hidden="true">
+    <img class="footer-fries-mid" src="assets/images/footer-fries-mid.png" alt="" aria-hidden="true">
     <div class="wrap footer-grid">
       <div class="footer-brand">
         <a class="logo" href="index.html#inicio">
@@ -195,9 +214,17 @@
     </div>
     <div class="wrap legal">
       <p>© 2026 GG Global Foods. Todos los derechos reservados.</p>
-      <p>Diseñado y desarrollado por Untitled Tech Company.</p>
+      <p>Powered with 💜 by <a href="https://www.untitledtechcompany.io/" target="_blank" rel="noopener noreferrer">Untitled Tech Company</a></p>
     </div>
   </footer>
-  <script src="js/main.js"></script>
+  <dialog class="video-modal" id="video-modal" aria-label="Reproductor de video">
+    <div class="video-modal-frame">
+      <button class="video-modal-close" type="button" data-video-close aria-label="Cerrar video">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+      <video class="video-modal-player" controls playsinline></video>
+    </div>
+  </dialog>
+  <script src="js/main.js?v=17"></script>
 </body>
 </html>

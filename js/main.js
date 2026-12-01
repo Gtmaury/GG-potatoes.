@@ -15,7 +15,9 @@ function wireWhatsApp() {
       link.target = "_blank";
       link.rel = "noopener noreferrer";
     } else {
-      link.href = "contacto.html";
+      link.href = window.location.pathname.endsWith("/contacto.html") && document.getElementById("contact-form")
+        ? "#contact-form"
+        : "contacto.html";
       link.removeAttribute("target");
       link.removeAttribute("rel");
     }
@@ -74,6 +76,7 @@ function wireActiveSection() {
 }
 
 function wireNav() {
+  const header = document.querySelector(".site-header");
   const toggle = document.querySelector(".nav-toggle");
   const nav = document.querySelector(".site-nav");
   if (!toggle || !nav) return;
@@ -81,6 +84,7 @@ function wireNav() {
   function setOpen(open) {
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     nav.classList.toggle("is-open", open);
+    if (header) header.classList.toggle("menu-open", open);
   }
 
   toggle.addEventListener("click", () => {
@@ -89,6 +93,10 @@ function wireNav() {
 
   nav.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => setOpen(false));
+  });
+
+  document.addEventListener("click", (event) => {
+    if (header && !header.contains(event.target)) setOpen(false);
   });
 
   document.addEventListener("keydown", (event) => {
@@ -146,16 +154,226 @@ function wireOneCarousel(root) {
 }
 
 function wireHeroVideo() {
-  const video = document.querySelector(".hero-video");
-  if (!video) return;
+  const videos = [...document.querySelectorAll(".hero-video")];
+  if (!videos.length) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    video.removeAttribute("autoplay");
-    video.pause();
+    videos.forEach((video) => {
+      video.removeAttribute("autoplay");
+      video.pause();
+    });
+    return;
   }
+
+  const intro = document.querySelector(".hero-video-intro");
+  const loop = document.querySelector(".hero-video-loop");
+  if (!intro || !loop) return;
+
+  let handedOff = false;
+  function activateLoop() {
+    if (handedOff) return;
+    handedOff = true;
+    loop.currentTime = 0;
+    const playPromise = loop.play();
+    const finishHandoff = () => {
+      requestAnimationFrame(() => {
+        intro.classList.add("is-done");
+        intro.pause();
+      });
+    };
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise.then(finishHandoff).catch(() => {});
+    } else {
+      finishHandoff();
+    }
+  }
+
+  if (intro.ended) {
+    activateLoop();
+    return;
+  }
+
+  intro.addEventListener("ended", activateLoop, { once: true });
+  intro.addEventListener("timeupdate", () => {
+    if (intro.duration && intro.duration - intro.currentTime <= 0.04) {
+      activateLoop();
+    }
+  });
+  intro.addEventListener("error", activateLoop, { once: true });
+}
+
+function wireVideoModal() {
+  const dialog = document.getElementById("video-modal");
+  if (!dialog || typeof dialog.showModal !== "function") return;
+  const player = dialog.querySelector(".video-modal-player");
+  const closeBtn = dialog.querySelector("[data-video-close]");
+  const triggers = [...document.querySelectorAll("[data-video-modal]")];
+  if (!player || !triggers.length) return;
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function pausePreviews(paused) {
+    document.querySelectorAll(".work .slide video").forEach((video) => {
+      if (paused || video.closest(".slide")?.hidden || reduceMotion.matches) {
+        video.pause();
+      } else {
+        video.play().catch(() => {});
+      }
+    });
+  }
+
+  function openModal(trigger) {
+    const preview = trigger.querySelector("video");
+    if (!preview) return;
+    const src = preview.currentSrc || preview.getAttribute("src");
+    if (!src) return;
+    player.src = src;
+    player.poster = preview.getAttribute("poster") || "";
+    player.muted = false;
+    player.volume = 1;
+    player.currentTime = 0;
+    pausePreviews(true);
+    dialog.showModal();
+    player.play().catch(() => {});
+  }
+
+  function cleanup() {
+    player.pause();
+    player.removeAttribute("src");
+    player.removeAttribute("poster");
+    player.load();
+    pausePreviews(false);
+  }
+
+  triggers.forEach((trigger) => {
+    trigger.addEventListener("click", () => openModal(trigger));
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", () => dialog.close());
+  }
+
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  dialog.addEventListener("close", cleanup);
+}
+
+function wireGalleryModal() {
+  const dialog = document.getElementById("gallery-modal");
+  if (!dialog || typeof dialog.showModal !== "function") return;
+  const modalImg = dialog.querySelector(".gallery-modal-img");
+  const captionEl = dialog.querySelector("[data-gallery-caption]");
+  const countEl = dialog.querySelector("[data-gallery-count]");
+  const closeBtn = dialog.querySelector("[data-gallery-close]");
+  const prevBtn = dialog.querySelector("[data-gallery-prev]");
+  const nextBtn = dialog.querySelector("[data-gallery-next]");
+  const items = [...document.querySelectorAll("[data-gallery-item]")];
+  if (!modalImg || !items.length) return;
+
+  let activeIndex = 0;
+
+  function showSlide(i) {
+    activeIndex = (i + items.length) % items.length;
+    const item = items[activeIndex];
+    const img = item.querySelector("img");
+    if (!img) return;
+    modalImg.src = img.currentSrc || img.getAttribute("src") || "";
+    modalImg.alt = img.getAttribute("alt") || "";
+    if (captionEl) captionEl.textContent = item.getAttribute("data-caption") || img.getAttribute("alt") || "";
+    if (countEl) countEl.textContent = `${activeIndex + 1} de ${items.length}`;
+  }
+
+  items.forEach((item, i) => {
+    item.addEventListener("click", () => {
+      showSlide(i);
+      dialog.showModal();
+    });
+  });
+
+  if (prevBtn) prevBtn.addEventListener("click", () => showSlide(activeIndex - 1));
+  if (nextBtn) nextBtn.addEventListener("click", () => showSlide(activeIndex + 1));
+  if (closeBtn) closeBtn.addEventListener("click", () => dialog.close());
+
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") showSlide(activeIndex - 1);
+    if (event.key === "ArrowRight") showSlide(activeIndex + 1);
+  });
+}
+
+function wireContactForm() {
+  const form = document.getElementById("contact-form");
+  if (!form) return;
+  const feedback = form.querySelector("[data-contact-feedback]");
+  const summaryEl = form.querySelector("[data-contact-summary]");
+  const copyBtn = form.querySelector("[data-copy-summary]");
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    const data = new FormData(form);
+    const lines = [
+      "¡Hola, GG Global Foods! Me interesa información al mayor:",
+      `• Nombre: ${String(data.get("nombre") || "").trim()}`,
+      `• Negocio: ${String(data.get("negocio") || "").trim()}`,
+      `• Tipo: ${String(data.get("tipo") || "").trim()}`,
+      `• Presentación: ${String(data.get("presentacion") || "").trim()}`
+    ];
+    const ciudad = String(data.get("ciudad") || "").trim();
+    const mensaje = String(data.get("mensaje") || "").trim();
+    if (ciudad) lines.push(`• Ubicación: ${ciudad}`);
+    if (mensaje) lines.push(`• Detalles: ${mensaje}`);
+    const text = lines.join("\n");
+
+    if (WHATSAPP_E164) {
+      window.open(
+        "https://wa.me/" + WHATSAPP_E164 + "?text=" + encodeURIComponent(text),
+        "_blank",
+        "noopener,noreferrer"
+      );
+      return;
+    }
+
+    if (summaryEl && feedback) {
+      summaryEl.textContent = text;
+      feedback.hidden = false;
+      feedback.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  });
+
+  if (copyBtn && summaryEl) {
+    copyBtn.addEventListener("click", () => {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(summaryEl.textContent || "").then(() => {
+        const original = copyBtn.textContent;
+        copyBtn.textContent = "¡Mensaje copiado!";
+        setTimeout(() => {
+          copyBtn.textContent = original;
+        }, 2000);
+      }).catch(() => {});
+    });
+  }
+}
+
+function wireHeaderScroll() {
+  const header = document.querySelector(".site-header");
+  if (!header) return;
+  const sync = () => header.classList.toggle("is-scrolled", window.scrollY > 16);
+  window.addEventListener("scroll", sync, { passive: true });
+  sync();
 }
 
 wireWhatsApp();
 wireNav();
+wireHeaderScroll();
 wireActiveSection();
 wireCarousel();
 wireHeroVideo();
+wireVideoModal();
+wireGalleryModal();
+wireContactForm();

@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=17">
   <link rel="icon" href="assets/favicon.png" type="image/png">
 </head>
 <body class="page-contacto">
@@ -79,7 +79,7 @@
     </symbol>
   </svg>
 
-  <a class="sr-only" href="#inicio">Saltar al contenido</a>
+  <a class="sr-only" href="#contacto">Saltar al contenido</a>
   <header class="site-header">
     <div class="wrap header-bar">
       <a class="logo" href="index.html#inicio">
@@ -111,22 +111,115 @@
   </header>
 
   <main>
-    <section class="contact-hero">
+    <section class="contact-hero" id="contacto">
       <div class="wrap">
-        <p class="eyebrow">Contacto</p>
-        <h1>Hablemos de papas.</h1>
-        <p class="measure">Cuéntanos sobre tu negocio. Nuestro equipo comercial está listo para atenderte.</p>
-        <p class="stack-actions">
-          <a class="btn btn-yellow" data-wa="general" href="contacto.html">
-            <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
-            Escríbenos por WhatsApp
-          </a>
-        </p>
+        <p class="eyebrow eyebrow-line">Contacto <span class="eyebrow-rule" aria-hidden="true"></span></p>
+        <h1>Hablemos de <span class="accent">papas.<i class="tick tick-a"></i><i class="tick tick-b"></i></span></h1>
+        <p class="measure">Cuéntanos sobre tu restaurante, supermercado o distribuidora. Nuestro equipo comercial en Venezuela está listo para atenderte.</p>
       </div>
+      <svg class="wave wave-bottom" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0h1440v52C1220 96 1020 10 720 48 420 86 220 12 0 72V0z"/></svg>
+    </section>
+
+    <section class="section-cream contact-body" aria-labelledby="contact-form-title">
+      <div class="wrap">
+        <div class="contact-card">
+          <div class="contact-form-pane">
+            <h2 id="contact-form-title">Solicita información <span class="brush">al mayor<svg class="brush-stroke" viewBox="0 0 220 18" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M4 12c24-8 46 6 74-1 22-5 40 6 64 1 18-4 38 3 70-2 4 5-6 8-18 8-34 1-46-6-72-2-28 4-40-6-68-1-20 4-34 2-46-3z"/></svg></span></h2>
+            <p class="measure">Completa tus datos y te responderemos con disponibilidad, presentaciones y condiciones comerciales.</p>
+
+            <form class="contact-form" id="contact-form">
+              <div class="form-row">
+                <label class="field">
+                  <span>Nombre y apellido *</span>
+                  <input type="text" name="nombre" required autocomplete="name" placeholder="Tu nombre">
+                </label>
+                <label class="field">
+                  <span>Nombre del negocio *</span>
+                  <input type="text" name="negocio" required autocomplete="organization" placeholder="Restaurante, supermercado...">
+                </label>
+              </div>
+              <div class="form-row">
+                <label class="field">
+                  <span>Tipo de negocio</span>
+                  <select name="tipo">
+                    <option value="Restaurante / Comida rápida">Restaurante / Comida rápida</option>
+                    <option value="Supermercado / Automercado">Supermercado / Automercado</option>
+                    <option value="Distribuidor / Mayorista">Distribuidor / Mayorista</option>
+                    <option value="Hotel / Catering">Hotel / Catering</option>
+                    <option value="Otro">Otro</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Presentación de interés</span>
+                  <select name="presentacion">
+                    <option value="Ambas presentaciones (2.5 kg y 1 kg)">Ambas (2.5 kg y 1 kg)</option>
+                    <option value="Bolsa 2.5 kg">2.5 kg (alto consumo)</option>
+                    <option value="Bolsa 1 kg">1 kg (práctica)</option>
+                  </select>
+                </label>
+              </div>
+              <label class="field">
+                <span>Ciudad / Estado</span>
+                <input type="text" name="ciudad" placeholder="Ej. Caracas, Valencia, Maracaibo...">
+              </label>
+              <label class="field">
+                <span>Mensaje o volumen estimado</span>
+                <textarea name="mensaje" rows="3" placeholder="Cuéntanos qué necesitas para tu cocina o anaquel..."></textarea>
+              </label>
+              <div class="form-actions">
+                <button class="btn btn-red" type="submit">
+                  <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
+                  Enviar consulta
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+                </button>
+              </div>
+              <div class="contact-feedback" data-contact-feedback hidden role="status" aria-live="polite">
+                <p><strong>¡Consulta lista!</strong> Copia el resumen o envíalo directamente a nuestro equipo comercial:</p>
+                <pre class="feedback-summary" data-contact-summary></pre>
+                <button class="btn btn-outline-red" type="button" data-copy-summary>Copiar mensaje</button>
+              </div>
+            </form>
+          </div>
+
+          <aside class="contact-aside">
+            <div>
+              <p class="eyebrow">Atención directa</p>
+              <h3>¿Prefieres hablar de una vez?</h3>
+              <p>Escríbenos por WhatsApp para consultar stock inmediato y condiciones de compra.</p>
+              <ul class="contact-highlights">
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>
+                  <span>Bolsas de 2.5 kg y 1 kg</span>
+                </li>
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-snow"/></svg>
+                  <span>Cadena de frío garantizada</span>
+                </li>
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg>
+                  <span>Distribución al mayor en Venezuela</span>
+                </li>
+              </ul>
+              <p class="stack-actions">
+                <a class="btn btn-yellow" data-wa="distribucion" href="#contact-form">
+                  <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
+                  Escríbenos por WhatsApp
+                </a>
+              </p>
+            </div>
+            <img class="contact-aside-art" src="assets/images/hero-carton.png" alt="Cartón de papas fritas GG Global Foods">
+          </aside>
+        </div>
+      </div>
+      <svg class="about-swoosh" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path fill="#f8c103" d="M0 46c160 28 280-18 460-4 190 16 300 40 520 18 150-16 280-36 460-8v38H0z"/></svg>
     </section>
   </main>
 
   <footer class="site-footer">
+    <svg class="wave wave-top" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0h1440v14C1200 46 980 8 720 22 460 36 220 8 0 30V0z"/></svg>
+    <img class="footer-fries" src="assets/images/footer-fries.png" alt="" aria-hidden="true">
+    <img class="footer-fries-left" src="assets/images/footer-fries-left.png" alt="" aria-hidden="true">
+    <img class="footer-fries-mid" src="assets/images/footer-fries-mid.png" alt="" aria-hidden="true">
     <div class="wrap footer-grid">
       <div class="footer-brand">
         <a class="logo" href="index.html#inicio">
@@ -159,9 +252,9 @@
     </div>
     <div class="wrap legal">
       <p>© 2026 GG Global Foods. Todos los derechos reservados.</p>
-      <p>Diseñado y desarrollado por Untitled Tech Company.</p>
+      <p>Powered with 💜 by <a href="https://www.untitledtechcompany.io/" target="_blank" rel="noopener noreferrer">Untitled Tech Company</a></p>
     </div>
   </footer>
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=17"></script>
 </body>
 </html>
