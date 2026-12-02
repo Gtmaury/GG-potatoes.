@@ -506,19 +506,6 @@ h2 {
   background: #140303;
 }
 
-.hero-video-loop {
-  z-index: 0;
-}
-
-.hero-video-intro {
-  z-index: 1;
-}
-
-.hero-video-intro.is-done {
-  opacity: 0;
-  pointer-events: none;
-}
-
 .hero-visual,
 .cup-visual {
   position: relative;

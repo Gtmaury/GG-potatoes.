@@ -154,51 +154,14 @@ function wireOneCarousel(root) {
 }
 
 function wireHeroVideo() {
-  const videos = [...document.querySelectorAll(".hero-video")];
-  if (!videos.length) return;
+  const video = document.querySelector(".hero-video");
+  if (!video) return;
+  video.loop = false;
+  video.removeAttribute("loop");
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    videos.forEach((video) => {
-      video.removeAttribute("autoplay");
-      video.pause();
-    });
-    return;
+    video.removeAttribute("autoplay");
+    video.pause();
   }
-
-  const intro = document.querySelector(".hero-video-intro");
-  const loop = document.querySelector(".hero-video-loop");
-  if (!intro || !loop) return;
-
-  let handedOff = false;
-  function activateLoop() {
-    if (handedOff) return;
-    handedOff = true;
-    loop.currentTime = 0;
-    const playPromise = loop.play();
-    const finishHandoff = () => {
-      requestAnimationFrame(() => {
-        intro.classList.add("is-done");
-        intro.pause();
-      });
-    };
-    if (playPromise && typeof playPromise.then === "function") {
-      playPromise.then(finishHandoff).catch(() => {});
-    } else {
-      finishHandoff();
-    }
-  }
-
-  if (intro.ended) {
-    activateLoop();
-    return;
-  }
-
-  intro.addEventListener("ended", activateLoop, { once: true });
-  intro.addEventListener("timeupdate", () => {
-    if (intro.duration && intro.duration - intro.currentTime <= 0.04) {
-      activateLoop();
-    }
-  });
-  intro.addEventListener("error", activateLoop, { once: true });
 }
 
 function wireVideoModal() {
