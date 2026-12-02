@@ -1641,6 +1641,8 @@ h2 {
     top: var(--header-h);
     left: 0;
     right: 0;
+    width: 100%;
+    justify-self: stretch;
     margin: 0;
     background: var(--cream);
     border-top: 1px solid var(--line-cream);
