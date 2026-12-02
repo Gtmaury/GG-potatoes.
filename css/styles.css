@@ -1517,8 +1517,13 @@ h2 {
 
 .footer-fries,
 .footer-fries-left,
-.footer-fries-mid {
+.footer-fries-mid,
+.footer-fries-edge {
   filter: drop-shadow(0 12px 20px rgba(80, 30, 10, 0.16));
+}
+
+.footer-fries-edge {
+  display: none;
 }
 
 .footer-fries {
@@ -1781,15 +1786,16 @@ h2 {
   }
 
   .site-footer {
-    display: flex;
-    flex-direction: column;
-    padding: 44px 0 18px;
+    padding: 28px 0 12px;
+  }
+
+  .site-footer > .wave {
+    height: 20px;
   }
 
   .footer-grid {
-    order: 1;
     grid-template-columns: 1fr 1fr;
-    gap: 14px 20px;
+    gap: 10px 16px;
     padding-right: 0;
   }
 
@@ -1797,35 +1803,86 @@ h2 {
     display: block;
   }
 
-  .footer-grid > div:nth-child(2) li + li {
-    margin-top: 6px;
+  .footer-grid > div:nth-child(2) li + li,
+  .site-footer li + li {
+    margin-top: 4px;
   }
 
   .footer-brand {
     grid-column: 1 / -1;
+    padding-right: clamp(132px, 36vw, 220px);
   }
 
   .footer-brand .logo img {
-    height: 56px;
+    height: 44px;
+  }
+
+  .footer-brand p {
+    font-size: 13px;
+    line-height: 1.28;
+    margin-top: 4px;
+  }
+
+  .site-footer h2 {
+    font-size: 14px;
+    margin-bottom: 5px;
+  }
+
+  .site-footer a {
+    font-size: 13.5px;
+    line-height: 1.25;
   }
 
   .footer-fries {
-    order: 2;
-    position: static;
-    transform: none;
     display: block;
-    width: min(175px, 48vw);
-    margin: 12px auto 0;
+    position: absolute;
+    top: 20px;
+    right: clamp(10px, 3.5vw, 44px);
+    left: auto;
+    transform: none;
+    width: clamp(124px, 33vw, 170px);
+    margin: 0;
+  }
+
+  .footer-fries-mid {
+    display: block;
+    position: absolute;
+    left: clamp(122px, 33%, 260px);
+    top: 198px;
+    bottom: auto;
+    width: clamp(58px, 15.5vw, 84px);
+    transform: rotate(-76deg);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .footer-fries-edge {
+    display: block;
+    position: absolute;
+    right: clamp(8px, 2.5vw, 32px);
+    top: 174px;
+    width: clamp(56px, 15vw, 82px);
+    height: auto;
+    transform: rotate(82deg) scaleX(-1);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .footer-fries-left {
+    display: block;
+    position: absolute;
+    left: auto;
+    right: clamp(14px, 4.5vw, 64px);
+    bottom: 64px;
+    width: clamp(112px, 29.5vw, 156px);
+    pointer-events: none;
+    z-index: 1;
   }
 
   .site-footer .legal {
-    order: 3;
-    margin-top: 14px;
-  }
-
-  .footer-fries-left,
-  .footer-fries-mid {
-    display: none;
+    margin-top: 12px;
+    font-size: 12.5px;
+    line-height: 1.32;
   }
 
   .inspire-top {
