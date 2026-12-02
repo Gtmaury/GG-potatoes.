@@ -1518,11 +1518,13 @@ h2 {
 .footer-fries,
 .footer-fries-left,
 .footer-fries-mid,
-.footer-fries-edge {
+.footer-fries-edge,
+.footer-fries-low {
   filter: drop-shadow(0 12px 20px rgba(80, 30, 10, 0.16));
 }
 
-.footer-fries-edge {
+.footer-fries-edge,
+.footer-fries-low {
   display: none;
 }
 
@@ -1864,6 +1866,18 @@ h2 {
     width: clamp(56px, 15vw, 82px);
     height: auto;
     transform: rotate(82deg) scaleX(-1);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .footer-fries-low {
+    display: block;
+    position: absolute;
+    left: clamp(118px, 31.5%, 250px);
+    top: 282px;
+    width: clamp(78px, 21vw, 106px);
+    height: auto;
+    transform: rotate(-18deg) scaleX(-1);
     pointer-events: none;
     z-index: 1;
   }
