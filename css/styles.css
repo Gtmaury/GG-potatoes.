@@ -6,7 +6,7 @@
   --yellow-ink: #1a0e00;
   --cream: #f7ece3;
   --cream-card: #fbf6f0;
-  --nav-beige: #ead8c2;
+  --nav-beige: #f7ece3;
   --ink: #1c1214;
   --red-ink: #8e1210;
   --white: #ffffff;
@@ -130,7 +130,7 @@ a {
   right: 0;
   top: calc(100% - 1px);
   height: 18px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 56' preserveAspectRatio='none'%3E%3Cpath fill='%23f8c103' d='M0 0h1440v24C1200 56 980 18 720 32 460 46 220 18 0 40V0z'/%3E%3Cpath fill='%23ead8c2' d='M0 0h1440v14C1200 46 980 8 720 22 460 36 220 8 0 30V0z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 56' preserveAspectRatio='none'%3E%3Cpath fill='%23f8c103' d='M0 0h1440v24C1200 56 980 18 720 32 460 46 220 18 0 40V0z'/%3E%3Cpath fill='%23f7ece3' d='M0 0h1440v14C1200 46 980 8 720 22 460 36 220 8 0 30V0z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
   opacity: 1;
   pointer-events: none;
   transition: opacity 0.25s ease;
