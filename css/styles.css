@@ -1493,8 +1493,8 @@ h2 {
 .site-footer {
   position: relative;
   overflow-x: clip;
-  background: var(--red);
-  color: var(--white);
+  background: var(--cream);
+  color: var(--ink);
   padding: 92px 0 28px;
 }
 
@@ -1512,6 +1512,12 @@ h2 {
 .site-footer .wrap {
   position: relative;
   z-index: 2;
+}
+
+.footer-fries,
+.footer-fries-left,
+.footer-fries-mid {
+  filter: drop-shadow(0 12px 20px rgba(80, 30, 10, 0.16));
 }
 
 .footer-fries {
@@ -1554,7 +1560,7 @@ h2 {
 
 .footer-brand p,
 .site-footer a {
-  color: var(--white);
+  color: var(--ink);
 }
 
 .footer-brand p {
@@ -1562,6 +1568,7 @@ h2 {
 }
 
 .site-footer h2 {
+  color: var(--red-ink);
   font-size: 16px;
   letter-spacing: 0;
   margin: 0 0 12px;
@@ -1584,13 +1591,14 @@ h2 {
 }
 
 .site-footer a:hover {
-  opacity: 0.8;
+  color: var(--red-ink);
+  opacity: 1;
 }
 
 .legal {
   margin-top: 68px;
   text-align: center;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(28, 18, 20, 0.72);
   font-size: 14px;
 }
 
@@ -1605,12 +1613,12 @@ h2 {
 .legal a {
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: rgba(255, 255, 255, 0.45);
+  text-decoration-color: rgba(28, 18, 20, 0.36);
 }
 
 .legal a:hover {
-  color: var(--yellow);
-  text-decoration-color: var(--yellow);
+  color: var(--red-ink);
+  text-decoration-color: var(--red-ink);
   opacity: 1;
 }
 
