@@ -1865,22 +1865,63 @@ h2 {
   }
 
   .hero-grid {
-    padding: 8px 0 84px;
+    padding: 8px 0 72px;
   }
 
-  .attrs-bar,
   .cta-grid {
     grid-template-columns: 1fr;
   }
 
-  .attr {
-    border-right: 0;
-    border-bottom: 1px solid var(--line-cream);
-    padding: 12px 8px;
+  .attrs {
+    margin-top: -48px;
   }
 
-  .attr:last-child {
-    border-bottom: 0;
+  .attrs .wrap {
+    width: 100%;
+    margin: 0;
+  }
+
+  .attrs-bar {
+    display: flex;
+    gap: 10px;
+    padding: 8px 24px 32px;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .attrs-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .attr,
+  .attr:nth-child(odd) {
+    flex: 0 0 100px;
+    scroll-snap-align: start;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+    padding: 14px 8px;
+    background: var(--cream-card);
+    border-radius: 18px;
+    border: 0;
+    box-shadow: 0 12px 26px rgba(80, 10, 10, 0.14);
+  }
+
+  .attr .icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .attr strong {
+    font-size: 12px;
+    line-height: 1.22;
   }
 
   .slide {
