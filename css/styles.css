@@ -1908,6 +1908,7 @@ h2 {
     box-shadow: none;
     overflow-x: auto;
     scroll-snap-type: x proximity;
+    scroll-padding-inline: 24px;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
@@ -1930,6 +1931,14 @@ h2 {
     border-radius: 18px;
     border: 0;
     box-shadow: 0 12px 26px rgba(80, 10, 10, 0.14);
+  }
+
+  .attr:first-child {
+    margin-left: auto;
+  }
+
+  .attr:last-child {
+    margin-right: auto;
   }
 
   .attr .icon {
