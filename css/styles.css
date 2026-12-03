@@ -528,6 +528,11 @@ h2 {
   position: relative;
 }
 
+.cup-visual {
+  width: min(410px, 100%);
+  justify-self: center;
+}
+
 .attrs {
   position: relative;
   z-index: 5;
@@ -1052,6 +1057,8 @@ h2 {
 
 .bags-frame {
   position: relative;
+  width: min(620px, 100%);
+  justify-self: center;
 }
 
 .bags-frame img {
@@ -1149,7 +1156,7 @@ h2 {
   background: var(--cream);
   border-radius: 36px 36px 0 0;
   box-shadow: var(--shadow);
-  padding: 36px;
+  padding: 28px 32px;
 }
 
 .chooser-grid {
@@ -1217,14 +1224,15 @@ h2 {
 }
 
 .product-cta {
-  padding: 88px 0 64px;
+  padding: 58px 0 38px;
 }
 
 .product-cta .cta-grid {
   padding-right: 0;
-  grid-template-columns: 1.02fr 0.98fr;
+  grid-template-columns: minmax(280px, 430px) minmax(0, 580px);
+  justify-content: center;
   align-items: center;
-  gap: 56px;
+  gap: clamp(32px, 5vw, 72px);
 }
 
 .product-cta .cta-copy h2 {
