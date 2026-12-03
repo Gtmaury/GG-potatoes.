@@ -85,7 +85,7 @@ a {
 }
 
 .wrap {
-  width: min(1120px, calc(100% - 48px));
+  width: min(1240px, calc(100% - 48px));
   margin-inline: auto;
 }
 
@@ -574,7 +574,7 @@ h2 {
 }
 
 .nosotros-grid,
-.inspire-top {
+.inspire-grid {
   display: grid;
   align-items: center;
   gap: 48px;
@@ -709,60 +709,57 @@ h2 {
 }
 
 .inspire {
-  padding: 88px 0 100px;
+  padding: 56px 0 64px;
 }
 
-.inspire-top {
-  grid-template-columns: minmax(320px, 500px) minmax(0, 1fr);
+.inspire-grid {
+  grid-template-columns: minmax(280px, 390px) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 52px);
 }
 
 .inspire-photo {
   width: 100%;
+  max-width: 390px;
   aspect-ratio: 1 / 1;
   height: auto;
-  border-radius: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 45%;
   box-shadow: var(--shadow);
   justify-self: center;
 }
 
-.inspire-hint {
-  margin: 14px 0 0;
-  font-size: 15px;
-  font-weight: 700;
+.inspire-body {
+  min-width: 0;
+}
+
+.inspire .eyebrow-red {
+  margin-bottom: 6px;
+}
+
+.inspire .section-title {
   color: var(--red-ink);
+  font-size: clamp(34px, 3.6vw, 48px);
+  line-height: 1.02;
 }
 
-.inspire-gallery {
-  margin-top: 48px;
+.inspire .section-title .name {
+  color: var(--accent-red);
 }
 
-.inspire-gallery-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 18px;
+.inspire .measure {
+  max-width: 58ch;
+  margin-top: 10px;
+  font-size: 16px;
+  line-height: 1.45;
 }
 
-.inspire-gallery-title {
-  margin: 0;
-  font-size: clamp(22px, 2.4vw, 28px);
-  font-weight: 900;
-  letter-spacing: -0.02em;
-  color: var(--red-ink);
-}
-
-.inspire-arrows {
-  display: flex;
-  gap: 10px;
-}
-
-.inspire-gallery .carousel-prev {
-  display: inline-flex;
+.inspire .carousel {
+  margin-top: 22px;
 }
 
 .inspire-track {
-  gap: 16px;
+  gap: 14px;
   min-height: 0;
 }
 
@@ -770,7 +767,7 @@ h2 {
   flex: 1 1 0;
   max-width: none;
   height: auto;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 0.92;
 }
 
 .gallery-card {
@@ -1021,7 +1018,7 @@ h2 {
 
 .cta-fries {
   position: absolute;
-  right: max(24px, calc((100% - 1120px) / 2));
+  right: max(24px, calc((100% - 1240px) / 2));
   top: 54%;
   transform: translateY(-50%);
   width: min(230px, 20vw);
@@ -1534,7 +1531,7 @@ h2 {
 
 .footer-fries {
   position: absolute;
-  right: max(24px, calc((100% - 1120px) / 2));
+  right: max(24px, calc((100% - 1240px) / 2));
   top: 52%;
   transform: translateY(-50%);
   width: min(260px, 20vw);
@@ -1545,7 +1542,7 @@ h2 {
 
 .footer-fries-left {
   position: absolute;
-  left: max(24px, calc((100% - 1120px) / 2));
+  left: max(24px, calc((100% - 1240px) / 2));
   bottom: 8px;
   width: min(120px, 9.5vw);
   height: auto;
@@ -1758,7 +1755,7 @@ h2 {
   .hero-grid,
   .product-grid,
   .nosotros-grid,
-  .inspire-top,
+  .inspire-grid,
   .cta-grid,
   .chooser-grid {
     grid-template-columns: 1fr;
@@ -1905,13 +1902,22 @@ h2 {
     line-height: 1.32;
   }
 
-  .inspire-top {
+  .inspire-grid {
     justify-items: center;
     text-align: left;
+    gap: 28px;
   }
 
   .inspire-photo {
-    width: min(560px, 100%);
+    width: min(320px, 78vw);
+  }
+
+  .inspire-body {
+    width: 100%;
+  }
+
+  .inspire .carousel-prev {
+    display: inline-flex;
   }
 
   .nosotros-grid .shot {

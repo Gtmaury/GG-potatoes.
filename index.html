@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=43">
+  <link rel="stylesheet" href="css/styles.css?v=44">
   <link rel="icon" href="assets/favicon.png" type="image/png">
 </head>
 <body class="page-home">
@@ -209,87 +209,80 @@
     </section>
 
     <section class="section-cream inspire" id="inspiracion">
-      <div class="wrap">
-        <div class="inspire-top">
-          <img class="shot inspire-photo" src="assets/images/inspiracion-canasta.jpg" alt="Canasta roja con papas fritas al aire">
-          <div>
-            <p class="eyebrow eyebrow-red">¿QUÉ SE TE ANTOJA HOY?</p>
-            <h2 class="section-title">Un producto,<br><span class="name accent">mil posibilidades.<i class="tick tick-a"></i><i class="tick tick-b"></i></span></h2>
-            <p class="measure">Con hamburguesas, carnes, queso fundido o tu salsa favorita. Las papas las ponemos nosotros, el resto queda en manos de tu cocina.</p>
-            <p class="inspire-hint">Explora ideas para tu menú y haz clic en cualquier plato para verlo en detalle.</p>
-          </div>
-        </div>
-
-        <div class="inspire-gallery" data-carousel data-visible="4">
-          <div class="inspire-gallery-head">
-            <h3 class="inspire-gallery-title">Ideas con nuestras papas</h3>
-            <div class="inspire-arrows">
+      <div class="wrap inspire-grid">
+        <img class="shot inspire-photo" src="assets/images/inspiracion-canasta.jpg" alt="Canasta roja con papas fritas al aire">
+        <div class="inspire-body">
+          <p class="eyebrow eyebrow-red">¿QUÉ SE TE ANTOJA HOY?</p>
+          <h2 class="section-title">Un producto,<br><span class="name accent">mil posibilidades.<i class="tick tick-a"></i><i class="tick tick-b"></i></span></h2>
+          <p class="measure">Con hamburguesas, carnes, queso fundido o tu salsa favorita. Las papas las ponemos nosotros, el resto queda en manos de tu cocina.</p>
+          <div class="carousel" data-carousel data-visible="3">
+            <div class="carousel-row">
               <button class="carousel-btn carousel-prev" type="button" data-carousel-prev aria-label="Anterior">
                 <svg class="icon" aria-hidden="true" style="transform:scaleX(-1)"><use href="#i-arrow"/></svg>
               </button>
+              <ul class="carousel-track inspire-track">
+                <li class="slide">
+                  <button class="gallery-card" type="button" data-gallery-item data-caption="Hamburguesas clásicas">
+                    <img src="assets/images/inspiracion-01.jpg" alt="Hamburguesa con queso y papas fritas doradas">
+                    <span class="gallery-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+                    <span class="gallery-caption">Hamburguesas clásicas</span>
+                  </button>
+                </li>
+                <li class="slide">
+                  <button class="gallery-card" type="button" data-gallery-item data-caption="Cortes a la parrilla">
+                    <img src="assets/images/inspiracion-02.jpg" alt="Carne a la parrilla con papas fritas">
+                    <span class="gallery-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+                    <span class="gallery-caption">Cortes a la parrilla</span>
+                  </button>
+                </li>
+                <li class="slide">
+                  <button class="gallery-card" type="button" data-gallery-item data-caption="Cheddar y tocineta">
+                    <img src="assets/images/inspiracion-03.jpg" alt="Papas fritas con queso cheddar fundido y tocineta">
+                    <span class="gallery-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+                    <span class="gallery-caption">Cheddar y tocineta</span>
+                  </button>
+                </li>
+                <li class="slide">
+                  <button class="gallery-card" type="button" data-gallery-item data-caption="Ración para compartir">
+                    <img src="assets/images/inspiracion-04.jpg" alt="Bowl grande de papas fritas para compartir">
+                    <span class="gallery-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+                    <span class="gallery-caption">Ración para compartir</span>
+                  </button>
+                </li>
+                <li class="slide">
+                  <button class="gallery-card" type="button" data-gallery-item data-caption="Alitas y tenders">
+                    <img src="assets/images/inspiracion-05.jpg" alt="Alitas y tiras de pollo crujientes con papas fritas y salsas">
+                    <span class="gallery-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+                    <span class="gallery-caption">Alitas y tenders</span>
+                  </button>
+                </li>
+                <li class="slide">
+                  <button class="gallery-card" type="button" data-gallery-item data-caption="Pepitos y gourmet">
+                    <img src="assets/images/inspiracion-06.jpg" alt="Pepito de carne con queso acompañado de papas fritas">
+                    <span class="gallery-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+                    <span class="gallery-caption">Pepitos y gourmet</span>
+                  </button>
+                </li>
+                <li class="slide">
+                  <button class="gallery-card" type="button" data-gallery-item data-caption="Salchipapas especiales">
+                    <img src="assets/images/inspiracion-07.jpg" alt="Salchipapas con salchichas a la plancha, queso y salsas">
+                    <span class="gallery-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+                    <span class="gallery-caption">Salchipapas especiales</span>
+                  </button>
+                </li>
+                <li class="slide">
+                  <button class="gallery-card" type="button" data-gallery-item data-caption="Parmesano y hierbas">
+                    <img src="assets/images/inspiracion-08.jpg" alt="Papas fritas con queso parmesano rallado, hierbas y alioli">
+                    <span class="gallery-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+                    <span class="gallery-caption">Parmesano y hierbas</span>
+                  </button>
+                </li>
+              </ul>
               <button class="carousel-btn carousel-next" type="button" data-carousel-next aria-label="Siguiente">
                 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
               </button>
             </div>
           </div>
-          <ul class="carousel-track inspire-track">
-            <li class="slide">
-              <button class="gallery-card" type="button" data-gallery-item data-caption="Hamburguesas clásicas">
-                <img src="assets/images/inspiracion-01.jpg" alt="Hamburguesa con queso y papas fritas doradas">
-                <span class="gallery-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
-                <span class="gallery-caption">Hamburguesas clásicas</span>
-              </button>
-            </li>
-            <li class="slide">
-              <button class="gallery-card" type="button" data-gallery-item data-caption="Cortes a la parrilla">
-                <img src="assets/images/inspiracion-02.jpg" alt="Carne a la parrilla con papas fritas">
-                <span class="gallery-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
-                <span class="gallery-caption">Cortes a la parrilla</span>
-              </button>
-            </li>
-            <li class="slide">
-              <button class="gallery-card" type="button" data-gallery-item data-caption="Cheddar y tocineta">
-                <img src="assets/images/inspiracion-03.jpg" alt="Papas fritas con queso cheddar fundido y tocineta">
-                <span class="gallery-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
-                <span class="gallery-caption">Cheddar y tocineta</span>
-              </button>
-            </li>
-            <li class="slide">
-              <button class="gallery-card" type="button" data-gallery-item data-caption="Ración para compartir">
-                <img src="assets/images/inspiracion-04.jpg" alt="Bowl grande de papas fritas para compartir">
-                <span class="gallery-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
-                <span class="gallery-caption">Ración para compartir</span>
-              </button>
-            </li>
-            <li class="slide">
-              <button class="gallery-card" type="button" data-gallery-item data-caption="Alitas y tenders">
-                <img src="assets/images/inspiracion-05.jpg" alt="Alitas y tiras de pollo crujientes con papas fritas y salsas">
-                <span class="gallery-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
-                <span class="gallery-caption">Alitas y tenders</span>
-              </button>
-            </li>
-            <li class="slide">
-              <button class="gallery-card" type="button" data-gallery-item data-caption="Pepitos y gourmet">
-                <img src="assets/images/inspiracion-06.jpg" alt="Pepito de carne con queso acompañado de papas fritas">
-                <span class="gallery-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
-                <span class="gallery-caption">Pepitos y gourmet</span>
-              </button>
-            </li>
-            <li class="slide">
-              <button class="gallery-card" type="button" data-gallery-item data-caption="Salchipapas especiales">
-                <img src="assets/images/inspiracion-07.jpg" alt="Salchipapas con salchichas a la plancha, queso y salsas">
-                <span class="gallery-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
-                <span class="gallery-caption">Salchipapas especiales</span>
-              </button>
-            </li>
-            <li class="slide">
-              <button class="gallery-card" type="button" data-gallery-item data-caption="Parmesano y hierbas">
-                <img src="assets/images/inspiracion-08.jpg" alt="Papas fritas con queso parmesano rallado, hierbas y alioli">
-                <span class="gallery-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
-                <span class="gallery-caption">Parmesano y hierbas</span>
-              </button>
-            </li>
-          </ul>
         </div>
       </div>
     </section>
