@@ -1749,7 +1749,7 @@ h2 {
   }
 
   .hero-video {
-    object-position: center center;
+    object-position: 78% center;
   }
 
   .hero-grid,
@@ -1996,7 +1996,7 @@ h2 {
   }
 
   .hero-video {
-    object-position: 62% center;
+    object-position: 89% center;
   }
 
   .hero-shade {
@@ -2472,6 +2472,6 @@ h2 {
   }
 
   .hero-media {
-    background: #0d182b url("../images/hero-poster.jpg") center center / cover no-repeat;
+    background: #0d182b url("../images/hero-poster.jpg?v=2") center center / cover no-repeat;
   }
 }
