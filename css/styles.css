@@ -730,10 +730,27 @@ h2 {
 }
 
 .inspire {
+  position: relative;
+  z-index: 3;
+  overflow-x: clip;
   padding: 20px 0 24px;
 }
 
+.inspire-fries {
+  position: absolute;
+  top: -62px;
+  right: calc(var(--wrap-edge) + clamp(8px, 2.5vw, 56px));
+  width: clamp(175px, 16vw, 270px);
+  height: auto;
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 14px 24px rgba(15, 29, 56, 0.2));
+  pointer-events: none;
+  z-index: 4;
+}
+
 .inspire-grid {
+  position: relative;
+  z-index: 2;
   grid-template-columns: minmax(340px, 470px) minmax(0, 1fr);
   gap: clamp(28px, 3.6vw, 48px);
 }
@@ -1938,6 +1955,12 @@ h2 {
 
   .inspire-photo {
     width: min(360px, 84vw);
+  }
+
+  .inspire-fries {
+    top: -36px;
+    right: 10px;
+    width: clamp(92px, 24vw, 130px);
   }
 
   .inspire-body {
