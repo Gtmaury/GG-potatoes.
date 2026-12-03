@@ -743,11 +743,10 @@ h2 {
 
 .inspire-fries {
   position: absolute;
-  top: -62px;
-  right: calc(var(--wrap-edge) + clamp(8px, 2.5vw, 56px));
-  width: clamp(175px, 16vw, 270px);
+  top: -72px;
+  right: calc(var(--wrap-edge) + clamp(8px, 3vw, 72px));
+  width: clamp(190px, 17.5vw, 310px);
   height: auto;
-  transform: rotate(-8deg);
   filter: drop-shadow(0 14px 24px rgba(15, 29, 56, 0.2));
   pointer-events: none;
   z-index: 4;
@@ -1963,9 +1962,9 @@ h2 {
   }
 
   .inspire-fries {
-    top: -36px;
+    top: -42px;
     right: 10px;
-    width: clamp(92px, 24vw, 130px);
+    width: clamp(105px, 27vw, 150px);
   }
 
   .inspire-body {
