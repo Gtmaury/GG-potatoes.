@@ -415,6 +415,11 @@ a {
   padding: calc(var(--header-h) + 48px) 0 92px;
 }
 
+.hero > .wave-bottom {
+  bottom: -1px;
+  z-index: 2;
+}
+
 .product-hero {
   position: relative;
   overflow-x: clip;
@@ -2033,7 +2038,7 @@ h2 {
   }
 
   .hero-grid {
-    padding: 8px 0 72px;
+    padding: 8px 0 80px;
   }
 
   .cta-grid {
