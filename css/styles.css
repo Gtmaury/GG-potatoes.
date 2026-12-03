@@ -409,7 +409,7 @@ a {
   position: relative;
   z-index: 1;
   grid-template-columns: minmax(0, 36rem);
-  padding: calc(var(--header-h) + 72px) 0 120px;
+  padding: calc(var(--header-h) + 48px) 0 92px;
 }
 
 .product-hero {
@@ -570,18 +570,18 @@ h2 {
 
 .section-cream {
   background: var(--cream);
-  padding: 88px 0 96px;
+  padding: 48px 0 52px;
 }
 
 .nosotros-grid,
 .inspire-grid {
   display: grid;
   align-items: center;
-  gap: 48px;
+  gap: 44px;
 }
 
 .nosotros-grid {
-  grid-template-columns: 54fr 46fr;
+  grid-template-columns: 52fr 48fr;
 }
 
 .shot {
@@ -592,9 +592,10 @@ h2 {
 }
 
 .nosotros-grid .shot {
-  height: 100%;
-  min-height: 480px;
+  height: clamp(270px, 25vw, 340px);
+  min-height: 0;
   object-fit: cover;
+  object-position: center 65%;
 }
 
 .section-title {
@@ -625,7 +626,7 @@ h2 {
 .papas {
   position: relative;
   z-index: 2;
-  padding: 72px 0 64px;
+  padding: 58px 0 52px;
   overflow-x: clip;
 }
 
@@ -709,17 +710,17 @@ h2 {
 }
 
 .inspire {
-  padding: 56px 0 64px;
+  padding: 40px 0 48px;
 }
 
 .inspire-grid {
-  grid-template-columns: minmax(280px, 390px) minmax(0, 1fr);
-  gap: clamp(28px, 4vw, 52px);
+  grid-template-columns: minmax(260px, 350px) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 48px);
 }
 
 .inspire-photo {
   width: 100%;
-  max-width: 390px;
+  max-width: 350px;
   aspect-ratio: 1 / 1;
   height: auto;
   border-radius: 50%;
@@ -1002,7 +1003,7 @@ h2 {
 }
 
 .cta {
-  padding: 88px 0 56px;
+  padding: 64px 0 38px;
   overflow: hidden;
 }
 
