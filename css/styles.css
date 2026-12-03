@@ -15,8 +15,8 @@
   --line-red: rgba(255, 255, 255, 0.55);
   --shadow: 0 18px 40px rgba(25, 41, 74, 0.16);
   --header-h: 76px;
-  --wrap-max: 1880px;
-  --wrap-gutter: clamp(28px, 2.2vw, 44px);
+  --wrap-max: 1920px;
+  --wrap-gutter: clamp(20px, 1.6vw, 32px);
   --wrap-edge: max(calc(var(--wrap-gutter) / 2), calc((100% - var(--wrap-max)) / 2));
   --font: "Nunito", "Segoe UI", sans-serif;
 }
@@ -556,23 +556,28 @@ h2 {
   background: var(--cream-card);
   border-radius: 26px;
   box-shadow: var(--shadow);
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  padding: 18px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px clamp(20px, 2.2vw, 38px);
 }
 
 .attr {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(10px, 1.25vw, 20px);
-  padding: 4px clamp(6px, 0.9vw, 14px);
+  gap: clamp(10px, 1.1vw, 18px);
+  padding: 4px 0;
   color: var(--red-ink);
-  border-right: 1.5px solid rgba(25, 41, 74, 0.34);
+  border-right: 0;
 }
 
-.attr:last-child {
-  border-right: 0;
+.attr-sep {
+  width: 1.5px;
+  height: 52px;
+  flex: none;
+  background: rgba(25, 41, 74, 0.34);
+  border-radius: 2px;
 }
 
 .attr .icon {
@@ -1987,24 +1992,32 @@ h2 {
   }
 
   .attrs-bar {
+    display: grid;
     grid-template-columns: repeat(6, 1fr);
     row-gap: 12px;
+    padding: 18px 12px;
+  }
+
+  .attr-sep {
+    display: none;
   }
 
   .attr {
     grid-column: span 2;
     justify-content: center;
+    padding: 6px 12px;
+    border-right: 1.5px solid rgba(25, 41, 74, 0.25);
   }
 
-  .attr:nth-child(4) {
+  .attr:nth-child(7) {
     grid-column: 2 / span 2;
   }
 
-  .attr:nth-child(5) {
+  .attr:nth-child(9) {
     grid-column: 4 / span 2;
   }
 
-  .attr:nth-child(3),
+  .attr:nth-child(5),
   .attr:last-child {
     border-right: 0;
   }
