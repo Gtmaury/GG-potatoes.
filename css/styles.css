@@ -15,8 +15,8 @@
   --line-red: rgba(255, 255, 255, 0.55);
   --shadow: 0 18px 40px rgba(25, 41, 74, 0.16);
   --header-h: 76px;
-  --wrap-max: 1920px;
-  --wrap-gutter: clamp(20px, 1.6vw, 32px);
+  --wrap-max: 1720px;
+  --wrap-gutter: clamp(56px, 4.2vw, 88px);
   --wrap-edge: max(calc(var(--wrap-gutter) / 2), calc((100% - var(--wrap-max)) / 2));
   --font: "Nunito", "Segoe UI", sans-serif;
 }
