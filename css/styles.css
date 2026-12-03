@@ -420,7 +420,7 @@ a {
 }
 
 .product-grid {
-  padding: calc(var(--header-h) + 48px) 0 120px;
+  padding: calc(var(--header-h) + 32px) 0 88px;
 }
 
 h1,
@@ -1280,7 +1280,7 @@ h2 {
   background:
     radial-gradient(circle at 80% 40%, rgba(74, 124, 212, 0.22), transparent 36%),
     var(--red);
-  padding: calc(var(--header-h) + 56px) 0 148px;
+  padding: calc(var(--header-h) + 36px) 0 124px;
 }
 
 .contact-hero .wrap {
@@ -2117,10 +2117,10 @@ h2 {
 
 .about-hero {
   background:
-    radial-gradient(circle at 78% 42%, rgba(74, 124, 212, 0.24), transparent 34%),
+    radial-gradient(circle at 76% 45%, rgba(74, 124, 212, 0.24), transparent 34%),
     var(--red);
   color: var(--white);
-  padding: calc(var(--header-h) + 56px) 0 28px;
+  padding: calc(var(--header-h) + 28px) 0 12px;
   overflow: hidden;
 }
 
@@ -2130,25 +2130,29 @@ h2 {
 }
 
 .about-hero h1 {
-  margin: 12px 0 18px;
-  font-size: clamp(42px, 4.8vw, 68px);
+  margin: 10px 0 14px;
+  font-size: clamp(42px, 4.6vw, 66px);
+}
+
+.about-hero .measure {
+  max-width: 56ch;
 }
 
 .about-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.9fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 420px);
   align-items: center;
-  gap: 24px;
+  gap: clamp(28px, 4vw, 64px);
 }
 
 .about-carton {
-  width: min(520px, 46vw);
-  margin-left: auto;
-  transform: translate(6%, 8%);
+  width: min(370px, 32vw);
+  margin-inline: auto;
+  transform: translateY(6%);
 }
 
 .essence {
-  padding: 88px 0 96px;
+  padding: 52px 0 56px;
 }
 
 .essence-grid {
@@ -2200,7 +2204,7 @@ h2 {
 }
 
 .work {
-  padding: 92px 0 80px;
+  padding: 64px 0 58px;
 }
 
 .work .wrap {
@@ -2375,7 +2379,7 @@ h2 {
 .about-cta {
   position: relative;
   background: var(--cream);
-  padding: 88px 0 120px;
+  padding: 56px 0 96px;
   overflow: hidden;
 }
 
