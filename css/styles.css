@@ -558,16 +558,17 @@ h2 {
   box-shadow: var(--shadow);
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  padding: 20px 10px;
+  padding: 20px 14px;
 }
 
 .attr {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 6px 14px;
+  justify-content: center;
+  gap: clamp(10px, 1vw, 16px);
+  padding: 6px clamp(8px, 1.1vw, 18px);
   color: var(--red-ink);
-  border-right: 1px solid var(--line-cream);
+  border-right: 1.5px solid rgba(25, 41, 74, 0.34);
 }
 
 .attr:last-child {
@@ -575,16 +576,16 @@ h2 {
 }
 
 .attr .icon {
-  width: 46px;
-  height: 46px;
+  width: clamp(46px, 3.6vw, 58px);
+  height: clamp(46px, 3.6vw, 58px);
 }
 
 .attr strong {
   display: block;
-  color: var(--ink);
-  font-size: 14.5px;
-  font-weight: 700;
-  line-height: 1.2;
+  color: var(--red-ink);
+  font-size: clamp(14.5px, 1.15vw, 18px);
+  font-weight: 800;
+  line-height: 1.12;
 }
 
 .section-cream {
