@@ -718,17 +718,17 @@ h2 {
 }
 
 .inspire {
-  padding: 40px 0 48px;
+  padding: 20px 0 24px;
 }
 
 .inspire-grid {
-  grid-template-columns: minmax(260px, 350px) minmax(0, 1fr);
-  gap: clamp(28px, 4vw, 48px);
+  grid-template-columns: minmax(340px, 470px) minmax(0, 1fr);
+  gap: clamp(28px, 3.6vw, 48px);
 }
 
 .inspire-photo {
   width: 100%;
-  max-width: 350px;
+  max-width: 470px;
   aspect-ratio: 1 / 1;
   height: auto;
   border-radius: 50%;
@@ -1921,7 +1921,7 @@ h2 {
   }
 
   .inspire-photo {
-    width: min(320px, 78vw);
+    width: min(360px, 84vw);
   }
 
   .inspire-body {
