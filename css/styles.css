@@ -537,15 +537,15 @@ h2 {
   border-radius: 28px;
   box-shadow: var(--shadow);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  padding: 22px 12px;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 20px 10px;
 }
 
 .attr {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 6px 18px;
+  gap: 10px;
+  padding: 6px 14px;
   color: var(--red-ink);
   border-right: 1px solid var(--line-cream);
 }
@@ -555,14 +555,14 @@ h2 {
 }
 
 .attr .icon {
-  width: 52px;
-  height: 52px;
+  width: 46px;
+  height: 46px;
 }
 
 .attr strong {
   display: block;
   color: var(--ink);
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 700;
   line-height: 1.2;
 }
@@ -1927,15 +1927,24 @@ h2 {
   }
 
   .attrs-bar {
-    grid-template-columns: 1fr 1fr;
-    row-gap: 8px;
+    grid-template-columns: repeat(6, 1fr);
+    row-gap: 12px;
   }
 
-  .attr:nth-child(odd) {
-    border-right: 1px solid var(--line-cream);
+  .attr {
+    grid-column: span 2;
+    justify-content: center;
   }
 
-  .attr:nth-child(even),
+  .attr:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+
+  .attr:nth-child(5) {
+    grid-column: 4 / span 2;
+  }
+
+  .attr:nth-child(3),
   .attr:last-child {
     border-right: 0;
   }
