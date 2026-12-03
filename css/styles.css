@@ -387,6 +387,7 @@ a {
   position: absolute;
   inset: 0;
   z-index: 0;
+  overflow: hidden;
 }
 
 .hero-shade {
@@ -1749,7 +1750,9 @@ h2 {
   }
 
   .hero-video {
-    object-position: 78% center;
+    object-position: 80% center;
+    transform: scale(1.1);
+    transform-origin: 78% 60%;
   }
 
   .hero-grid,
@@ -1997,6 +2000,8 @@ h2 {
 
   .hero-video {
     object-position: 89% center;
+    transform: translateY(-4%) scale(1.28);
+    transform-origin: 50% 78%;
   }
 
   .hero-shade {
