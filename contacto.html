@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=58">
+  <link rel="stylesheet" href="css/styles.css?v=67">
   <link rel="icon" href="assets/favicon.png" type="image/png">
 </head>
 <body class="page-contacto">
@@ -96,7 +96,7 @@
           <li><a href="producto.html">Producto</a></li>
           <li><a href="index.html#inspiracion">Inspiración</a></li>
           <li><a href="index.html#distribucion">Distribución</a></li>
-          <li><a class="is-active" href="contacto.html" aria-current="page">Contacto</a></li>
+          <li><a href="comprar.html">Compra</a></li>
         </ul>
         <a class="btn btn-yellow nav-cta" data-wa="general" href="contacto.html">
           <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
@@ -142,10 +142,14 @@
                 <label class="field">
                   <span>Tipo de negocio</span>
                   <select name="tipo">
-                    <option value="Restaurante / Comida rápida">Restaurante / Comida rápida</option>
+                    <option value="Comida rápida">Comida rápida</option>
+                    <option value="Perro calentero">Perro calentero</option>
+                    <option value="Hamburguesería">Hamburguesería</option>
+                    <option value="Restaurante">Restaurante</option>
                     <option value="Supermercado / Automercado">Supermercado / Automercado</option>
                     <option value="Distribuidor / Mayorista">Distribuidor / Mayorista</option>
                     <option value="Hotel / Catering">Hotel / Catering</option>
+                    <option value="Particular (compra personal)">Particular (compra personal)</option>
                     <option value="Otro">Otro</option>
                   </select>
                 </label>
@@ -217,11 +221,11 @@
 
   <footer class="site-footer">
     <svg class="wave wave-top" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0h1440v14C1200 46 980 8 720 22 460 36 220 8 0 30V0z"/></svg>
-    <img class="footer-fries" src="assets/images/footer-fries.png" alt="" aria-hidden="true">
-    <img class="footer-fries-left" src="assets/images/footer-fries-left.png" alt="" aria-hidden="true">
-    <img class="footer-fries-mid" src="assets/images/footer-fries-mid.png" alt="" aria-hidden="true">
-    <img class="footer-fries-edge" src="assets/images/footer-fries-mid.png" alt="" aria-hidden="true">
-    <img class="footer-fries-low" src="assets/images/footer-fries-left.png" alt="" aria-hidden="true">
+    <img class="footer-fries" src="assets/images/footer-fries.png?v=2" alt="" aria-hidden="true">
+    <img class="footer-fries-left" src="assets/images/footer-fries-left.png?v=2" alt="" aria-hidden="true">
+    <img class="footer-fries-mid" src="assets/images/footer-fries-mid.png?v=2" alt="" aria-hidden="true">
+    <img class="footer-fries-edge" src="assets/images/footer-fries-mid.png?v=2" alt="" aria-hidden="true">
+    <img class="footer-fries-low" src="assets/images/footer-fries-left.png?v=2" alt="" aria-hidden="true">
     <div class="wrap footer-grid">
       <div class="footer-brand">
         <a class="logo" href="index.html#inicio">
@@ -237,7 +241,7 @@
           <li><a href="producto.html">Producto</a></li>
           <li><a href="index.html#inspiracion">Inspiración</a></li>
           <li><a href="index.html#distribucion">Distribución</a></li>
-          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="comprar.html">Compra</a></li>
         </ul>
       </div>
       <div>
@@ -256,6 +260,9 @@
       <p>Powered with 💜 by <a href="https://www.untitledtechcompany.io/" target="_blank" rel="noopener noreferrer">Untitled Tech Company</a></p>
     </div>
   </footer>
-  <script src="js/main.js?v=18"></script>
+  <a class="wa-float" data-wa="general" href="contacto.html" aria-label="Escríbenos por WhatsApp">
+    <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
+  </a>
+  <script src="js/main.js?v=22"></script>
 </body>
 </html>
