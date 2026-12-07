@@ -564,7 +564,7 @@ function wireIntlForm() {
     const lines = [
       "Hello GG Global Foods International Sales! Export order inquiry:",
       `• Buyer profile: ${perfil || "Not specified"}`,
-      `• Cut / Spec: ${corte || "10 cm Classic Cut"}`,
+      `• Cut / Spec: ${corte || "9×9 mm Cut (10 cm length)"}`,
       `• Order volume / Incoterm: ${volumen || "TBD"}`,
       `• Destination: ${[pais, ciudad].filter(Boolean).join(" — ") || "TBD"}`
     ];

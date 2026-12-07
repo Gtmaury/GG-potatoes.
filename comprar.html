@@ -132,14 +132,12 @@
                 <div class="buy-step">
                   <span class="buy-step-label" data-i18n="buy.s2">2. ¿Qué tipo o corte de papa buscas?</span>
                   <div class="city-chips" role="group" aria-label="Tipo o corte de papa">
-                    <button class="city-chip is-selected" type="button" data-chip-for="corte" data-chip-value="Clásica GG (10 cm uniforme)" data-i18n="buy.chip.c1" data-i18n-chip="buy.chip.c1v">Clásica GG (10 cm)</button>
-                    <button class="city-chip" type="button" data-chip-for="corte" data-chip-value="Corte delgado 5 mm" data-i18n="buy.chip.c2" data-i18n-chip="buy.chip.c2v">Delgada 5 mm</button>
-                    <button class="city-chip" type="button" data-chip-for="corte" data-chip-value="Corte medio 7 mm" data-i18n="buy.chip.c3" data-i18n-chip="buy.chip.c3v">Media 7 mm</button>
-                    <button class="city-chip" type="button" data-chip-for="corte" data-chip-value="Corte grueso / Steakhouse" data-i18n="buy.chip.c4" data-i18n-chip="buy.chip.c4v">Gruesa / Steak</button>
+                    <button class="city-chip is-selected" type="button" data-chip-for="corte" data-chip-value="Corte 9×9 mm (10 cm)" data-i18n="buy.chip.c1" data-i18n-chip="buy.chip.c1v">9×9 mm</button>
+                    <button class="city-chip" type="button" data-chip-for="corte" data-chip-value="Corte 7×7 mm (10 cm)" data-i18n="buy.chip.c2" data-i18n-chip="buy.chip.c2v">7×7 mm</button>
                     <button class="city-chip" type="button" data-chip-for="corte" data-chip-value="" data-chip-custom data-i18n="buy.chip.c5">Otro corte / a pedido</button>
                   </div>
-                  <input type="text" name="corte" class="buy-chip-input" data-chip-target="corte" value="Clásica GG (10 cm uniforme)" required data-i18n-placeholder="buy.s2.ph" placeholder="Especifica el corte o tipo (ej. 5 mm, rizada, 10 cm...)">
-                  <small class="buy-hint" data-i18n="buy.s2.hint">¿Buscas un corte distinto al tradicional (10 cm)? Escríbelo aquí — también cotizamos e importamos bajo pedido.</small>
+                  <input type="text" name="corte" class="buy-chip-input" data-chip-target="corte" value="Corte 9×9 mm (10 cm)" required data-i18n-placeholder="buy.s2.ph" placeholder="Especifica el corte si buscas otra medida (ej. 9×9 mm, 7×7 mm...)">
+                  <small class="buy-hint" data-i18n="buy.s2.hint">Nuestras papas vienen en cortes 9×9 mm y 7×7 mm (10 cm de largo). ¿Buscas otro corte? Escríbelo aquí y lo cotizamos bajo pedido.</small>
                 </div>
 
                 <div class="buy-step">
@@ -239,14 +237,12 @@
                 <div class="buy-step">
                   <span class="buy-step-label">2. Fry Cut &amp; Specification</span>
                   <div class="city-chips" role="group" aria-label="Fry cut and specification">
-                    <button class="city-chip is-selected" type="button" data-chip-for="intl_corte" data-chip-value="10 cm Classic Cut (9 mm)">10 cm Classic (9 mm)</button>
-                    <button class="city-chip" type="button" data-chip-for="intl_corte" data-chip-value="Slim Shoestring (5 mm)">Shoestring (5 mm)</button>
-                    <button class="city-chip" type="button" data-chip-for="intl_corte" data-chip-value="Medium Cut (7 mm)">Medium (7 mm)</button>
-                    <button class="city-chip" type="button" data-chip-for="intl_corte" data-chip-value="Steakhouse / Thick Cut">Steakhouse</button>
+                    <button class="city-chip is-selected" type="button" data-chip-for="intl_corte" data-chip-value="9×9 mm Cut (10 cm length)">9×9 mm</button>
+                    <button class="city-chip" type="button" data-chip-for="intl_corte" data-chip-value="7×7 mm Cut (10 cm length)">7×7 mm</button>
                     <button class="city-chip" type="button" data-chip-for="intl_corte" data-chip-value="" data-chip-custom>Custom Cut / Spec</button>
                   </div>
-                  <input type="text" name="intl_corte" class="buy-chip-input" data-chip-target="intl_corte" value="10 cm Classic Cut (9 mm)" required placeholder="Specify cut, length, coating, or private label requirements...">
-                  <small class="buy-hint">Standard length is 10 cm uniform cut. Custom cuts, sizes, and private label bags are manufactured on request.</small>
+                  <input type="text" name="intl_corte" class="buy-chip-input" data-chip-target="intl_corte" value="9×9 mm Cut (10 cm length)" required placeholder="Specify cut, packaging, or private label requirements...">
+                  <small class="buy-hint">Standard catalog cuts are 9×9 mm and 7×7 mm (10 cm length). Custom cuts and private label bags are manufactured on request.</small>
                 </div>
 
                 <div class="buy-step">
@@ -426,7 +422,7 @@
   <a class="wa-float" data-wa="comprar" href="#buy-form" data-i18n-aria="wa.float.aria" aria-label="Escríbenos por WhatsApp">
     <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
   </a>
-  <script src="js/i18n.js?v=1"></script>
-  <script src="js/main.js?v=23"></script>
+  <script src="js/i18n.js?v=2"></script>
+  <script src="js/main.js?v=24"></script>
 </body>
 </html>
