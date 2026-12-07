@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=67">
+  <link rel="stylesheet" href="css/styles.css?v=70">
   <link rel="icon" href="assets/favicon.png" type="image/png">
 </head>
 <body class="page-producto">
@@ -86,27 +86,33 @@
         <img src="assets/images/logo-nav.png" alt="GG Global Foods">
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        <span class="sr-only">Menú</span>
+        <span class="sr-only" data-i18n="nav.menu">Menú</span>
         <span></span><span></span><span></span>
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Principal">
         <ul>
-          <li><a href="index.html#inicio">Inicio</a></li>
-          <li><a href="nosotros.html">Nosotros</a></li>
-          <li><a class="is-active" href="producto.html" aria-current="page">Producto</a></li>
-          <li><a href="index.html#inspiracion">Inspiración</a></li>
-          <li><a href="index.html#distribucion">Distribución</a></li>
-          <li><a href="comprar.html">Comprar</a></li>
+          <li><a href="index.html#inicio" data-i18n="nav.home">Inicio</a></li>
+          <li><a href="nosotros.html" data-i18n="nav.about">Nosotros</a></li>
+          <li><a class="is-active" href="producto.html" aria-current="page" data-i18n="nav.product">Producto</a></li>
+          <li><a href="index.html#inspiracion" data-i18n="nav.inspiration">Inspiración</a></li>
+          <li><a href="index.html#distribucion" data-i18n="nav.distribution">Distribución</a></li>
+          <li><a href="comprar.html" data-i18n="nav.buy">Comprar</a></li>
         </ul>
         <a class="btn btn-yellow nav-cta" data-wa="general" href="contacto.html">
           <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
-          Contáctanos
+          <span data-i18n="nav.cta">Contáctanos</span>
         </a>
       </nav>
-      <a class="btn btn-yellow header-cta" data-wa="general" href="contacto.html">
-        <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
-        Contáctanos
-      </a>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn is-active" type="button" data-lang-btn="es">ES</button>
+          <button class="lang-btn" type="button" data-lang-btn="en">EN</button>
+        </div>
+        <a class="btn btn-yellow header-cta" data-wa="general" href="contacto.html">
+          <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
+          <span data-i18n="nav.cta">Contáctanos</span>
+        </a>
+      </div>
     </div>
   </header>
 
@@ -114,12 +120,12 @@
     <section class="product-hero">
       <div class="wrap product-grid">
         <div class="product-copy">
-          <p class="eyebrow eyebrow-line">Nuestro producto <span class="eyebrow-rule" aria-hidden="true"></span></p>
-          <h1>Presentaciones<br>de nuestras<br><span class="accent">papas<i class="tick tick-a"></i><i class="tick tick-b"></i></span></h1>
-          <p class="measure">El mismo sabor y textura, ahora en dos presentaciones que se adaptan a tu negocio.</p>
+          <p class="eyebrow eyebrow-line"><span data-i18n="prod.hero.eyebrow">Nuestro producto</span> <span class="eyebrow-rule" aria-hidden="true"></span></p>
+          <h1><span data-i18n="prod.hero.l1">Presentaciones</span><br><span data-i18n="prod.hero.l2">de nuestras</span><br><span class="accent"><span data-i18n="prod.hero.l3">papas</span><i class="tick tick-a"></i><i class="tick tick-b"></i></span></h1>
+          <p class="measure" data-i18n="prod.hero.copy">El mismo sabor y textura, ahora en dos presentaciones que se adaptan a tu negocio.</p>
           <p class="frozen-badge">
             <svg class="icon icon-sm" aria-hidden="true"><use href="#i-snow"/></svg>
-            <span>Producto congelado</span>
+            <span data-i18n="prod.hero.badge">Producto congelado</span>
           </p>
         </div>
         <div class="bags-frame">
@@ -135,21 +141,21 @@
           <div class="chooser-grid">
             <img class="fryer" src="assets/images/producto-freidora.jpg" alt="Papas fritas saliendo de la freidora">
             <div>
-              <h2 id="chooser-title">Elige la presentación<br><span class="brush">que necesitas<svg class="brush-stroke" viewBox="0 0 220 18" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M4 12c24-8 46 6 74-1 22-5 40 6 64 1 18-4 38 3 70-2 4 5-6 8-18 8-34 1-46-6-72-2-28 4-40-6-68-1-20 4-34 2-46-3z"/></svg></span></h2>
+              <h2 id="chooser-title"><span data-i18n="prod.choose.l1">Elige la presentación</span><br><span class="brush"><span data-i18n="prod.choose.l2">que necesitas</span><svg class="brush-stroke" viewBox="0 0 220 18" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M4 12c24-8 46 6 74-1 22-5 40 6 64 1 18-4 38 3 70-2 4 5-6 8-18 8-34 1-46-6-72-2-28 4-40-6-68-1-20 4-34 2-46-3z"/></svg></span></h2>
               <div class="weights">
                 <div class="weight">
                   <div class="weight-head">
                     <span class="weight-icon"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg></span>
                     <strong>2.5 kg</strong>
                   </div>
-                  <p>Ideal para restaurantes, cocinas industriales y alto consumo.</p>
+                  <p data-i18n="prod.w1">Ideal para restaurantes, cocinas industriales y alto consumo.</p>
                 </div>
                 <div class="weight">
                   <div class="weight-head">
                     <span class="weight-icon"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg></span>
                     <strong>1 kg</strong>
                   </div>
-                  <p>Una opción práctica para negocios, cafes y menús más pequeños.</p>
+                  <p data-i18n="prod.w2">Una opción práctica para negocios, cafes y menús más pequeños.</p>
                 </div>
               </div>
             </div>
@@ -168,16 +174,16 @@
           </div>
         </div>
         <div class="cta-copy">
-          <h2 id="product-cta-title">¿Listo para abastecer<br><span class="accent">tu negocio?<i class="tick tick-a"></i><i class="tick tick-b"></i></span></h2>
-          <p class="measure">Consulta disponibilidad, precios y condiciones al mayor para restaurantes, supermercados y distribuidores.</p>
+          <h2 id="product-cta-title"><span data-i18n="prod.cta.l1">¿Listo para abastecer</span><br><span class="accent"><span data-i18n="prod.cta.l2">tu negocio?</span><i class="tick tick-a"></i><i class="tick tick-b"></i></span></h2>
+          <p class="measure" data-i18n="prod.cta.copy">Consulta disponibilidad, precios y condiciones al mayor para restaurantes, supermercados y distribuidores.</p>
           <ul class="product-cta-points">
-            <li><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg><span>Bolsas de 2.5 kg y 1 kg</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg><span>Distribución al mayor en Venezuela</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg><span data-i18n="prod.cta.p1">Bolsas de 2.5 kg y 1 kg</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg><span data-i18n="prod.cta.p2">Distribución al mayor en Venezuela</span></li>
           </ul>
           <p class="stack-actions">
             <a class="btn btn-yellow" data-wa="producto" href="contacto.html">
               <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
-              Quiero más información
+              <span data-i18n="prod.cta.btn">Quiero más información</span>
               <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
             </a>
           </p>
@@ -198,21 +204,22 @@
         <a class="logo" href="index.html#inicio">
           <img src="assets/images/logo.png" alt="GG Global Foods">
         </a>
-        <p>Importación y distribución al mayor de papas fritas congeladas en Venezuela.</p>
+        <p data-i18n="footer.desc">Importación y distribución al mayor de papas fritas congeladas en Venezuela.</p>
       </div>
       <div>
-        <h2>Navegación:</h2>
+        <h2 data-i18n="footer.nav">Navegación:</h2>
         <ul>
-          <li><a href="index.html#inicio">Inicio</a></li>
-          <li><a href="nosotros.html">Nosotros</a></li>
-          <li><a href="producto.html">Producto</a></li>
-          <li><a href="index.html#inspiracion">Inspiración</a></li>
-          <li><a href="index.html#distribucion">Distribución</a></li>
-          <li><a href="comprar.html">Comprar</a></li>
+          <li><a href="index.html#inicio" data-i18n="nav.home">Inicio</a></li>
+          <li><a href="nosotros.html" data-i18n="nav.about">Nosotros</a></li>
+          <li><a href="producto.html" data-i18n="nav.product">Producto</a></li>
+          <li><a href="index.html#inspiracion" data-i18n="nav.inspiration">Inspiración</a></li>
+          <li><a href="index.html#distribucion" data-i18n="nav.distribution">Distribución</a></li>
+          <li><a href="comprar.html" data-i18n="nav.buy">Comprar</a></li>
+          <li><a href="comprar.html?tab=international" data-i18n="nav.intl">International Sales</a></li>
         </ul>
       </div>
       <div>
-        <h2>Redes sociales:</h2>
+        <h2 data-i18n="footer.social">Redes sociales:</h2>
         <ul>
           <!-- TODO: real profile URL -->
           <li><a href="#">Instagram</a></li>
@@ -223,13 +230,14 @@
       </div>
     </div>
     <div class="wrap legal">
-      <p>© 2026 GG Global Foods. Todos los derechos reservados.</p>
-      <p>Powered with 💜 by <a href="https://www.untitledtechcompany.io/" target="_blank" rel="noopener noreferrer">Untitled Tech Company</a></p>
+      <p data-i18n="footer.rights">© 2026 GG Global Foods. Todos los derechos reservados.</p>
+      <p><span data-i18n="footer.powered">Desarrollado con 💜 por</span> <a href="https://www.untitledtechcompany.io/" target="_blank" rel="noopener noreferrer">Untitled Tech Company</a></p>
     </div>
   </footer>
-  <a class="wa-float" data-wa="general" href="contacto.html" aria-label="Escríbenos por WhatsApp">
+  <a class="wa-float" data-wa="general" href="contacto.html" data-i18n-aria="wa.float.aria" aria-label="Escríbenos por WhatsApp">
     <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
   </a>
-  <script src="js/main.js?v=22"></script>
+  <script src="js/i18n.js?v=1"></script>
+  <script src="js/main.js?v=23"></script>
 </body>
 </html>

@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Comprar | GG Global Foods</title>
-  <meta name="description" content="Compra las papas fritas congeladas que necesitas en Venezuela: desde una bolsa para probar o comida rápida hasta cortes especiales por contenedores, directo por WhatsApp.">
+  <meta name="description" content="Compra las papas fritas congeladas que necesitas en Venezuela o solicita exportaciones internacionales (International Sales), directo por WhatsApp.">
   <meta property="og:title" content="Comprar | GG Global Foods">
-  <meta property="og:description" content="Compra las papas fritas congeladas que necesitas en Venezuela: desde una bolsa para probar o comida rápida hasta cortes especiales por contenedores, directo por WhatsApp.">
+  <meta property="og:description" content="Compra las papas fritas congeladas que necesitas en Venezuela o solicita exportaciones internacionales (International Sales), directo por WhatsApp.">
   <meta property="og:locale" content="es_VE">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=67">
+  <link rel="stylesheet" href="css/styles.css?v=70">
   <link rel="icon" href="assets/favicon.png" type="image/png">
 </head>
 <body class="page-comprar">
@@ -19,6 +19,10 @@
     <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 21s-6.2-5.4-6.2-10.8a6.2 6.2 0 1 1 12.4 0C18.2 15.6 12 21 12 21z"/>
       <circle cx="12" cy="10.2" r="2.2"/>
+    </symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="8"/>
+      <path d="M4 12h16M12 4c2.2 2.4 3.3 5.2 3.3 8s-1.1 5.6-3.3 8c-2.2-2.4-3.3-5.2-3.3-8s1.1-5.6 3.3-8z"/>
     </symbol>
     <symbol id="i-fries" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <path d="M8 10.2h8l-.8 9.3H8.8z"/>
@@ -44,43 +48,49 @@
     </symbol>
   </svg>
 
-  <a class="sr-only" href="#comprar">Saltar al contenido</a>
+  <a class="sr-only" href="#comprar" data-i18n="skip">Saltar al contenido</a>
   <header class="site-header">
     <div class="wrap header-bar">
       <a class="logo" href="index.html#inicio">
         <img src="assets/images/logo-nav.png" alt="GG Global Foods">
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        <span class="sr-only">Menú</span>
+        <span class="sr-only" data-i18n="nav.menu">Menú</span>
         <span></span><span></span><span></span>
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Principal">
         <ul>
-          <li><a href="index.html#inicio">Inicio</a></li>
-          <li><a href="nosotros.html">Nosotros</a></li>
-          <li><a href="producto.html">Producto</a></li>
-          <li><a href="index.html#inspiracion">Inspiración</a></li>
-          <li><a href="index.html#distribucion">Distribución</a></li>
-          <li><a class="is-active" href="comprar.html" aria-current="page">Comprar</a></li>
+          <li><a href="index.html#inicio" data-i18n="nav.home">Inicio</a></li>
+          <li><a href="nosotros.html" data-i18n="nav.about">Nosotros</a></li>
+          <li><a href="producto.html" data-i18n="nav.product">Producto</a></li>
+          <li><a href="index.html#inspiracion" data-i18n="nav.inspiration">Inspiración</a></li>
+          <li><a href="index.html#distribucion" data-i18n="nav.distribution">Distribución</a></li>
+          <li><a class="is-active" href="comprar.html" aria-current="page" data-i18n="nav.buy">Comprar</a></li>
         </ul>
         <a class="btn btn-yellow nav-cta" data-wa="general" href="contacto.html">
           <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
-          Contáctanos
+          <span data-i18n="nav.cta">Contáctanos</span>
         </a>
       </nav>
-      <a class="btn btn-yellow header-cta" data-wa="general" href="contacto.html">
-        <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
-        Contáctanos
-      </a>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn is-active" type="button" data-lang-btn="es">ES</button>
+          <button class="lang-btn" type="button" data-lang-btn="en">EN</button>
+        </div>
+        <a class="btn btn-yellow header-cta" data-wa="general" href="contacto.html">
+          <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
+          <span data-i18n="nav.cta">Contáctanos</span>
+        </a>
+      </div>
     </div>
   </header>
 
   <main>
     <section class="contact-hero" id="comprar">
       <div class="wrap">
-        <p class="eyebrow eyebrow-line">Compra a tu medida <span class="eyebrow-rule" aria-hidden="true"></span></p>
-        <h1>Compra las papas <span class="accent">que buscas.<i class="tick tick-a"></i><i class="tick tick-b"></i></span></h1>
-        <p class="measure">Desde una compra particular o para tu puesto de comida rápida hasta cortes específicos por contenedores. Arma tu solicitud en segundos y te atendemos por WhatsApp.</p>
+        <p class="eyebrow eyebrow-line"><span data-i18n="buy.hero.eyebrow">Compra a tu medida</span> <span class="eyebrow-rule" aria-hidden="true"></span></p>
+        <h1><span data-i18n="buy.hero.l1">Compra las papas</span> <span class="accent"><span data-i18n="buy.hero.l2">que buscas.</span><i class="tick tick-a"></i><i class="tick tick-b"></i></span></h1>
+        <p class="measure" data-i18n="buy.hero.copy">Desde una compra particular o para tu puesto de comida rápida hasta cortes específicos por contenedores o ventas internacionales. Arma tu solicitud en segundos y te atendemos por WhatsApp.</p>
       </div>
       <svg class="wave wave-bottom" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0h1440v52C1220 96 1020 10 720 48 420 86 220 12 0 72V0z"/></svg>
     </section>
@@ -89,141 +99,281 @@
       <div class="wrap">
         <div class="contact-card">
           <div class="contact-form-pane">
-            <h2 id="buy-form-title">Arma tu <span class="brush">pedido<svg class="brush-stroke" viewBox="0 0 220 18" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M4 12c24-8 46 6 74-1 22-5 40 6 64 1 18-4 38 3 70-2 4 5-6 8-18 8-34 1-46-6-72-2-28 4-40-6-68-1-20 4-34 2-46-3z"/></svg></span></h2>
-            <p class="measure">Elige lo que necesitas o escribe tu corte y volumen exacto. Aunque busques una especificación especial, la recibimos y gestionamos por WhatsApp.</p>
+            <div class="buy-mode-tabs" role="tablist" aria-label="Canal de compra">
+              <button class="buy-mode-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="buy-panel-national" data-buy-tab="national">
+                <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+                <span data-i18n="buy.tab.nat">Compras Venezuela</span>
+              </button>
+              <button class="buy-mode-tab" type="button" role="tab" aria-selected="false" aria-controls="buy-panel-international" data-buy-tab="international">
+                <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+                <span data-i18n="buy.tab.intl">International Sales</span>
+              </button>
+            </div>
 
-            <form class="contact-form" id="buy-form">
-              <div class="buy-step">
-                <span class="buy-step-label">1. ¿Para quién compras?</span>
-                <div class="city-chips" role="group" aria-label="Tipo de comprador">
-                  <button class="city-chip" type="button" data-chip-for="perfil" data-chip-value="Particular (compra personal)">Particular</button>
-                  <button class="city-chip" type="button" data-chip-for="perfil" data-chip-value="Perro calentero">Perro calentero</button>
-                  <button class="city-chip" type="button" data-chip-for="perfil" data-chip-value="Hamburguesería">Hamburguesería</button>
-                  <button class="city-chip" type="button" data-chip-for="perfil" data-chip-value="Comida rápida">Comida rápida</button>
-                  <button class="city-chip" type="button" data-chip-for="perfil" data-chip-value="Restaurante / Hotel">Restaurante / Hotel</button>
-                  <button class="city-chip" type="button" data-chip-for="perfil" data-chip-value="Supermercado / Distribuidor">Supermercado / Distribuidor</button>
-                  <button class="city-chip" type="button" data-chip-for="perfil" data-chip-value="Compra corporativa">Corporativo</button>
-                </div>
-                <input type="text" name="perfil" class="buy-chip-input" data-chip-target="perfil" required placeholder="Selecciona arriba o escribe (ej. particular, food truck, cadena...)">
-              </div>
+            <div id="buy-panel-national" role="tabpanel" data-buy-panel="national">
+              <h2 id="buy-form-title"><span data-i18n="buy.title1">Arma tu</span> <span class="brush"><span data-i18n="buy.title2">pedido</span><svg class="brush-stroke" viewBox="0 0 220 18" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M4 12c24-8 46 6 74-1 22-5 40 6 64 1 18-4 38 3 70-2 4 5-6 8-18 8-34 1-46-6-72-2-28 4-40-6-68-1-20 4-34 2-46-3z"/></svg></span></h2>
+              <p class="measure" data-i18n="buy.subtitle">Elige lo que necesitas o escribe tu corte y volumen exacto. Aunque busques una especificación especial, la recibimos y gestionamos por WhatsApp.</p>
 
-              <div class="buy-step">
-                <span class="buy-step-label">2. ¿Qué tipo o corte de papa buscas?</span>
-                <div class="city-chips" role="group" aria-label="Tipo o corte de papa">
-                  <button class="city-chip is-selected" type="button" data-chip-for="corte" data-chip-value="Clásica GG (corte uniforme)">Clásica GG</button>
-                  <button class="city-chip" type="button" data-chip-for="corte" data-chip-value="Corte delgado 5 mm">Delgada 5 mm</button>
-                  <button class="city-chip" type="button" data-chip-for="corte" data-chip-value="Corte medio 7 mm">Media 7 mm</button>
-                  <button class="city-chip" type="button" data-chip-for="corte" data-chip-value="Corte grueso / Steakhouse">Gruesa / Steak</button>
-                  <button class="city-chip" type="button" data-chip-for="corte" data-chip-value="" data-chip-custom>Otro corte / a pedido</button>
+              <form class="contact-form" id="buy-form">
+                <div class="buy-step">
+                  <span class="buy-step-label" data-i18n="buy.s1">1. ¿Para quién compras?</span>
+                  <div class="city-chips" role="group" aria-label="Tipo de comprador">
+                    <button class="city-chip" type="button" data-chip-for="perfil" data-chip-value="Particular (compra personal)" data-i18n="buy.chip.p1" data-i18n-chip="buy.chip.p1v">Particular</button>
+                    <button class="city-chip" type="button" data-chip-for="perfil" data-chip-value="Perro calentero" data-i18n="buy.chip.p2" data-i18n-chip="buy.chip.p2v">Perro calentero</button>
+                    <button class="city-chip" type="button" data-chip-for="perfil" data-chip-value="Hamburguesería" data-i18n="buy.chip.p3" data-i18n-chip="buy.chip.p3v">Hamburguesería</button>
+                    <button class="city-chip" type="button" data-chip-for="perfil" data-chip-value="Comida rápida" data-i18n="buy.chip.p4" data-i18n-chip="buy.chip.p4v">Comida rápida</button>
+                    <button class="city-chip" type="button" data-chip-for="perfil" data-chip-value="Restaurante / Hotel" data-i18n="buy.chip.p5" data-i18n-chip="buy.chip.p5v">Restaurante / Hotel</button>
+                    <button class="city-chip" type="button" data-chip-for="perfil" data-chip-value="Supermercado / Distribuidor" data-i18n="buy.chip.p6" data-i18n-chip="buy.chip.p6v">Supermercado / Distribuidor</button>
+                    <button class="city-chip" type="button" data-chip-for="perfil" data-chip-value="Compra corporativa" data-i18n="buy.chip.p7" data-i18n-chip="buy.chip.p7v">Corporativo</button>
+                  </div>
+                  <input type="text" name="perfil" class="buy-chip-input" data-chip-target="perfil" required data-i18n-placeholder="buy.s1.ph" placeholder="Selecciona arriba o escribe (ej. particular, food truck, cadena...)">
                 </div>
-                <input type="text" name="corte" class="buy-chip-input" data-chip-target="corte" value="Clásica GG (corte uniforme)" required placeholder="Especifica el corte o tipo (ej. 5 mm, rizada, con cáscara...)">
-                <small class="buy-hint">¿Buscas un corte distinto al tradicional? Escríbelo aquí — también cotizamos e importamos bajo pedido.</small>
-              </div>
 
-              <div class="buy-step">
-                <span class="buy-step-label">3. ¿Qué presentación o volumen necesitas?</span>
-                <div class="city-chips" role="group" aria-label="Presentación o volumen">
-                  <button class="city-chip is-selected" type="button" data-chip-for="volumen" data-chip-value="Para probar (1 kg)">Para probar (1 kg)</button>
-                  <button class="city-chip" type="button" data-chip-for="volumen" data-chip-value="Bolsa 2.5 kg">Bolsa 2.5 kg</button>
-                  <button class="city-chip" type="button" data-chip-for="volumen" data-chip-value="Varias cajas / bultos">Por cajas / bultos</button>
-                  <button class="city-chip" type="button" data-chip-for="volumen" data-chip-value="Contenedores mensuales (corporativo)">Por contenedores</button>
+                <div class="buy-step">
+                  <span class="buy-step-label" data-i18n="buy.s2">2. ¿Qué tipo o corte de papa buscas?</span>
+                  <div class="city-chips" role="group" aria-label="Tipo o corte de papa">
+                    <button class="city-chip is-selected" type="button" data-chip-for="corte" data-chip-value="Clásica GG (10 cm uniforme)" data-i18n="buy.chip.c1" data-i18n-chip="buy.chip.c1v">Clásica GG (10 cm)</button>
+                    <button class="city-chip" type="button" data-chip-for="corte" data-chip-value="Corte delgado 5 mm" data-i18n="buy.chip.c2" data-i18n-chip="buy.chip.c2v">Delgada 5 mm</button>
+                    <button class="city-chip" type="button" data-chip-for="corte" data-chip-value="Corte medio 7 mm" data-i18n="buy.chip.c3" data-i18n-chip="buy.chip.c3v">Media 7 mm</button>
+                    <button class="city-chip" type="button" data-chip-for="corte" data-chip-value="Corte grueso / Steakhouse" data-i18n="buy.chip.c4" data-i18n-chip="buy.chip.c4v">Gruesa / Steak</button>
+                    <button class="city-chip" type="button" data-chip-for="corte" data-chip-value="" data-chip-custom data-i18n="buy.chip.c5">Otro corte / a pedido</button>
+                  </div>
+                  <input type="text" name="corte" class="buy-chip-input" data-chip-target="corte" value="Clásica GG (10 cm uniforme)" required data-i18n-placeholder="buy.s2.ph" placeholder="Especifica el corte o tipo (ej. 5 mm, rizada, 10 cm...)">
+                  <small class="buy-hint" data-i18n="buy.s2.hint">¿Buscas un corte distinto al tradicional (10 cm)? Escríbelo aquí — también cotizamos e importamos bajo pedido.</small>
                 </div>
-                <input type="text" name="volumen" class="buy-chip-input" data-chip-target="volumen" value="Para probar (1 kg)" required placeholder="Ej. 2 bolsas de 1 kg, 10 cajas, 2 contenedores al mes...">
-              </div>
 
-              <div class="buy-loc-box">
-                <div class="buy-loc-top">
-                  <span>4. Tu ubicación (ciudad o GPS)</span>
-                  <button class="btn-geo" type="button" data-geo-btn>
-                    <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
-                    Usar mi ubicación actual
-                  </button>
+                <div class="buy-step">
+                  <span class="buy-step-label" data-i18n="buy.s3">3. ¿Qué presentación o volumen necesitas?</span>
+                  <div class="city-chips" role="group" aria-label="Presentación o volumen">
+                    <button class="city-chip is-selected" type="button" data-chip-for="volumen" data-chip-value="Para probar (1 kg)" data-i18n="buy.chip.v1" data-i18n-chip="buy.chip.v1v">Para probar (1 kg)</button>
+                    <button class="city-chip" type="button" data-chip-for="volumen" data-chip-value="Bolsa 2.5 kg" data-i18n="buy.chip.v2" data-i18n-chip="buy.chip.v2v">Bolsa 2.5 kg</button>
+                    <button class="city-chip" type="button" data-chip-for="volumen" data-chip-value="Varias cajas / bultos" data-i18n="buy.chip.v3" data-i18n-chip="buy.chip.v3v">Por cajas / bultos</button>
+                    <button class="city-chip" type="button" data-chip-for="volumen" data-chip-value="Contenedores mensuales (corporativo)" data-i18n="buy.chip.v4" data-i18n-chip="buy.chip.v4v">Por contenedores</button>
+                  </div>
+                  <input type="text" name="volumen" class="buy-chip-input" data-chip-target="volumen" value="Para probar (1 kg)" required data-i18n-placeholder="buy.s3.ph" placeholder="Ej. 2 bolsas de 1 kg, 10 cajas, 2 contenedores al mes...">
                 </div>
-                <div class="city-chips" role="group" aria-label="Ciudades principales">
-                  <button class="city-chip" type="button" data-chip-for="ciudad" data-chip-value="Caracas">Caracas</button>
-                  <button class="city-chip" type="button" data-chip-for="ciudad" data-chip-value="Valencia">Valencia</button>
-                  <button class="city-chip" type="button" data-chip-for="ciudad" data-chip-value="Maracay">Maracay</button>
-                  <button class="city-chip" type="button" data-chip-for="ciudad" data-chip-value="Barquisimeto">Barquisimeto</button>
+
+                <div class="buy-loc-box">
+                  <div class="buy-loc-top">
+                    <span data-i18n="buy.loc.title">4. Tu ubicación (ciudad o GPS)</span>
+                    <button class="btn-geo" type="button" data-geo-btn>
+                      <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+                      <span data-i18n="buy.loc.gps">Usar mi ubicación actual</span>
+                    </button>
+                  </div>
+                  <div class="city-chips" role="group" aria-label="Ciudades principales">
+                    <button class="city-chip" type="button" data-chip-for="ciudad" data-chip-value="Caracas">Caracas</button>
+                    <button class="city-chip" type="button" data-chip-for="ciudad" data-chip-value="Valencia">Valencia</button>
+                    <button class="city-chip" type="button" data-chip-for="ciudad" data-chip-value="Maracay">Maracay</button>
+                    <button class="city-chip" type="button" data-chip-for="ciudad" data-chip-value="Barquisimeto">Barquisimeto</button>
+                  </div>
+                  <input type="hidden" name="coords" data-geo-coords>
+                  <p class="geo-status" data-geo-status hidden role="status" aria-live="polite"></p>
+
+                  <div class="form-row">
+                    <label class="field">
+                      <span data-i18n="buy.loc.city">Ciudad *</span>
+                      <input type="text" name="ciudad" required list="ciudades-ve" data-chip-target="ciudad" data-i18n-placeholder="buy.loc.cityPh" placeholder="Ej. Valencia, Caracas, Maracay...">
+                      <datalist id="ciudades-ve">
+                        <option value="Caracas">
+                        <option value="Valencia">
+                        <option value="Maracay">
+                        <option value="Barquisimeto">
+                        <option value="Maracaibo">
+                        <option value="Puerto La Cruz">
+                        <option value="Barinas">
+                        <option value="Mérida">
+                      </datalist>
+                    </label>
+                    <label class="field">
+                      <span data-i18n="buy.loc.zone">Zona o sector *</span>
+                      <input type="text" name="zona" required data-zone-input data-i18n-placeholder="buy.loc.zonePh" placeholder="Ej. El Viñedo, Las Mercedes...">
+                    </label>
+                  </div>
                 </div>
-                <input type="hidden" name="coords" data-geo-coords>
-                <p class="geo-status" data-geo-status hidden role="status" aria-live="polite"></p>
 
                 <div class="form-row">
                   <label class="field">
-                    <span>Ciudad *</span>
-                    <input type="text" name="ciudad" required list="ciudades-ve" data-chip-target="ciudad" placeholder="Ej. Valencia, Caracas, Maracay...">
-                    <datalist id="ciudades-ve">
-                      <option value="Caracas">
-                      <option value="Valencia">
-                      <option value="Maracay">
-                      <option value="Barquisimeto">
-                      <option value="Maracaibo">
-                      <option value="Puerto La Cruz">
-                      <option value="Barinas">
-                      <option value="Mérida">
-                    </datalist>
+                    <span data-i18n="buy.name">Tu nombre o local</span>
+                    <input type="text" name="nombre" autocomplete="name" data-i18n-placeholder="buy.namePh" placeholder="Ej. Carlos / Burger Express">
                   </label>
                   <label class="field">
-                    <span>Zona o sector *</span>
-                    <input type="text" name="zona" required data-zone-input placeholder="Ej. El Viñedo, Las Mercedes...">
+                    <span data-i18n="buy.notes">Notas o frecuencia</span>
+                    <input type="text" name="mensaje" data-i18n-placeholder="buy.notesPh" placeholder="Ej. Compra semanal, entrega este viernes...">
                   </label>
                 </div>
-              </div>
 
-              <div class="form-row">
-                <label class="field">
-                  <span>Tu nombre o local</span>
-                  <input type="text" name="nombre" autocomplete="name" placeholder="Ej. Carlos / Burger Express">
-                </label>
-                <label class="field">
-                  <span>Notas o frecuencia</span>
-                  <input type="text" name="mensaje" placeholder="Ej. Compra semanal, entrega este viernes...">
-                </label>
-              </div>
+                <div class="form-actions">
+                  <button class="btn btn-red" type="submit">
+                    <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
+                    <span data-i18n="buy.submit">Enviar pedido por WhatsApp</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+                  </button>
+                </div>
 
-              <div class="form-actions">
-                <button class="btn btn-red" type="submit">
-                  <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
-                  Enviar pedido por WhatsApp
-                  <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
-                </button>
-              </div>
+                <div class="contact-feedback" data-contact-feedback hidden role="status" aria-live="polite">
+                  <p><strong data-i18n="buy.fb.title">¡Solicitud lista!</strong> <span data-i18n="buy.fb.desc">Cópiala o envíala directo a nuestro WhatsApp de compras:</span></p>
+                  <pre class="feedback-summary" data-contact-summary></pre>
+                  <button class="btn btn-outline-red" type="button" data-copy-summary data-i18n="buy.copy">Copiar pedido</button>
+                </div>
+              </form>
+            </div>
 
-              <div class="contact-feedback" data-contact-feedback hidden role="status" aria-live="polite">
-                <p><strong>¡Solicitud lista!</strong> Cópiala o envíala directo a nuestro WhatsApp de compras:</p>
-                <pre class="feedback-summary" data-contact-summary></pre>
-                <button class="btn btn-outline-red" type="button" data-copy-summary>Copiar pedido</button>
-              </div>
-            </form>
+            <div id="buy-panel-international" role="tabpanel" data-buy-panel="international" hidden>
+              <h2>International <span class="brush">Sales<svg class="brush-stroke" viewBox="0 0 220 18" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M4 12c24-8 46 6 74-1 22-5 40 6 64 1 18-4 38 3 70-2 4 5-6 8-18 8-34 1-46-6-72-2-28 4-40-6-68-1-20 4-34 2-46-3z"/></svg></span></h2>
+              <p class="measure">Direct export of 10 cm uniform-cut frozen French fries. Custom cuts, private label packaging, and reefer container logistics directly via WhatsApp.</p>
+
+              <form class="contact-form" id="intl-form">
+                <div class="buy-step">
+                  <span class="buy-step-label">1. Buyer Profile</span>
+                  <div class="city-chips" role="group" aria-label="Buyer profile">
+                    <button class="city-chip" type="button" data-chip-for="intl_perfil" data-chip-value="Importer / Distributor">Importer / Distributor</button>
+                    <button class="city-chip" type="button" data-chip-for="intl_perfil" data-chip-value="Supermarket Chain">Supermarket Chain</button>
+                    <button class="city-chip" type="button" data-chip-for="intl_perfil" data-chip-value="Restaurant Group / Foodservice">Restaurant Group</button>
+                    <button class="city-chip" type="button" data-chip-for="intl_perfil" data-chip-value="Private Label / OEM Brand">Private Label / OEM</button>
+                    <button class="city-chip" type="button" data-chip-for="intl_perfil" data-chip-value="Trading / Broker">Trading / Broker</button>
+                  </div>
+                  <input type="text" name="intl_perfil" class="buy-chip-input" data-chip-target="intl_perfil" required placeholder="Select above or enter your business role">
+                </div>
+
+                <div class="buy-step">
+                  <span class="buy-step-label">2. Fry Cut &amp; Specification</span>
+                  <div class="city-chips" role="group" aria-label="Fry cut and specification">
+                    <button class="city-chip is-selected" type="button" data-chip-for="intl_corte" data-chip-value="10 cm Classic Cut (9 mm)">10 cm Classic (9 mm)</button>
+                    <button class="city-chip" type="button" data-chip-for="intl_corte" data-chip-value="Slim Shoestring (5 mm)">Shoestring (5 mm)</button>
+                    <button class="city-chip" type="button" data-chip-for="intl_corte" data-chip-value="Medium Cut (7 mm)">Medium (7 mm)</button>
+                    <button class="city-chip" type="button" data-chip-for="intl_corte" data-chip-value="Steakhouse / Thick Cut">Steakhouse</button>
+                    <button class="city-chip" type="button" data-chip-for="intl_corte" data-chip-value="" data-chip-custom>Custom Cut / Spec</button>
+                  </div>
+                  <input type="text" name="intl_corte" class="buy-chip-input" data-chip-target="intl_corte" value="10 cm Classic Cut (9 mm)" required placeholder="Specify cut, length, coating, or private label requirements...">
+                  <small class="buy-hint">Standard length is 10 cm uniform cut. Custom cuts, sizes, and private label bags are manufactured on request.</small>
+                </div>
+
+                <div class="buy-step">
+                  <span class="buy-step-label">3. Export Volume &amp; Terms</span>
+                  <div class="city-chips" role="group" aria-label="Export volume">
+                    <button class="city-chip is-selected" type="button" data-chip-for="intl_volumen" data-chip-value="1x 40ft Reefer Container">1x 40ft Reefer Container</button>
+                    <button class="city-chip" type="button" data-chip-for="intl_volumen" data-chip-value="Monthly Containers">Monthly Containers</button>
+                    <button class="city-chip" type="button" data-chip-for="intl_volumen" data-chip-value="FOB / CIF Quote">FOB / CIF Quote</button>
+                    <button class="city-chip" type="button" data-chip-for="intl_volumen" data-chip-value="Trial Pallet / Sample">Trial Pallet</button>
+                  </div>
+                  <input type="text" name="intl_volumen" class="buy-chip-input" data-chip-target="intl_volumen" value="1x 40ft Reefer Container" required placeholder="e.g. 3 reefer containers/month CIF Miami...">
+                </div>
+
+                <div class="buy-loc-box">
+                  <div class="buy-loc-top">
+                    <span>4. Destination Country &amp; Port / City</span>
+                    <button class="btn-geo" type="button" data-geo-btn>
+                      <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+                      Use my current location
+                    </button>
+                  </div>
+                  <div class="city-chips" role="group" aria-label="Target regions">
+                    <button class="city-chip" type="button" data-chip-for="intl_pais" data-chip-value="United States">United States</button>
+                    <button class="city-chip" type="button" data-chip-for="intl_pais" data-chip-value="Caribbean">Caribbean</button>
+                    <button class="city-chip" type="button" data-chip-for="intl_pais" data-chip-value="Colombia">Colombia</button>
+                    <button class="city-chip" type="button" data-chip-for="intl_pais" data-chip-value="Panama">Panama</button>
+                    <button class="city-chip" type="button" data-chip-for="intl_pais" data-chip-value="Europe">Europe</button>
+                  </div>
+                  <input type="hidden" name="coords" data-geo-coords>
+                  <p class="geo-status" data-geo-status hidden role="status" aria-live="polite"></p>
+
+                  <div class="form-row">
+                    <label class="field">
+                      <span>Destination Country / Region *</span>
+                      <input type="text" name="intl_pais" required data-chip-target="intl_pais" placeholder="e.g. United States, Panama, Aruba...">
+                    </label>
+                    <label class="field">
+                      <span>City or Port *</span>
+                      <input type="text" name="intl_ciudad" required placeholder="e.g. Port of Miami, Colon, Oranjestad...">
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <label class="field">
+                    <span>Company / Contact Name</span>
+                    <input type="text" name="intl_nombre" autocomplete="organization" placeholder="e.g. FreshFoods Global LLC">
+                  </label>
+                  <label class="field">
+                    <span>Target Incoterm or Notes</span>
+                    <input type="text" name="intl_mensaje" placeholder="e.g. FOB / CIF quote, 2.5 kg foodservice bags...">
+                  </label>
+                </div>
+
+                <div class="form-actions">
+                  <button class="btn btn-red" type="submit">
+                    <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
+                    Send International Inquiry via WhatsApp
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+                  </button>
+                </div>
+
+                <div class="contact-feedback" data-contact-feedback hidden role="status" aria-live="polite">
+                  <p><strong>International inquiry ready!</strong> Copy or open directly in our export WhatsApp:</p>
+                  <pre class="feedback-summary" data-contact-summary></pre>
+                  <button class="btn btn-outline-red" type="button" data-copy-summary>Copy inquiry</button>
+                </div>
+              </form>
+            </div>
           </div>
 
-          <aside class="contact-aside">
+          <aside class="contact-aside" data-buy-aside="national">
             <div>
-              <p class="eyebrow">Compra abierta y directa</p>
-              <h3>La papa que buscas, al volumen que necesites</h3>
-              <p>Atendemos desde compras personales o pruebas para comida rápida hasta importaciones a medida por contenedores.</p>
+              <p class="eyebrow" data-i18n="buy.aside.eyebrow">Compra abierta y directa</p>
+              <h3 data-i18n="buy.aside.h3">La papa que buscas, al volumen que necesites</h3>
+              <p data-i18n="buy.aside.p">Atendemos desde compras personales o pruebas para comida rápida hasta importaciones a medida por contenedores o exportación internacional.</p>
               <ul class="contact-highlights">
                 <li>
                   <svg class="icon" aria-hidden="true"><use href="#i-fries"/></svg>
-                  <span>Libertad de corte: tradicional GG o medidas especiales a pedido</span>
+                  <span data-i18n="buy.aside.li1">Papas largas de 10 cm o medidas especiales a pedido</span>
                 </li>
                 <li>
                   <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>
-                  <span>Desde 1 bolsa hasta contenedores mensuales corporativos</span>
+                  <span data-i18n="buy.aside.li2">Desde 1 bolsa hasta contenedores mensuales corporativos</span>
                 </li>
                 <li>
                   <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
-                  <span>Logística en Caracas, Valencia, Maracay, Barquisimeto y más</span>
+                  <span data-i18n="buy.aside.li3">Logística en Venezuela y despachos internacionales</span>
                 </li>
               </ul>
               <p class="stack-actions">
                 <a class="btn btn-yellow" data-wa="comprar" href="#buy-form">
                   <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
-                  Ir directo a WhatsApp
+                  <span data-i18n="buy.aside.btn">Ir directo a WhatsApp</span>
                 </a>
               </p>
             </div>
-            <img class="contact-aside-art" src="assets/images/hero-carton.png" alt="Cartón de papas fritas GG Global Foods">
+            <img class="contact-aside-art" src="assets/images/hero-carton.png?v=2" alt="Cartón de papas fritas GG Global Foods">
+          </aside>
+
+          <aside class="contact-aside" data-buy-aside="international" hidden>
+            <div>
+              <p class="eyebrow">Global Export Desk</p>
+              <h3>10 cm Uniform Fries Ready for Export</h3>
+              <p>We supply importers, retail chains, and foodservice distributors with strict quality control and custom export specs.</p>
+              <ul class="contact-highlights">
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-fries"/></svg>
+                  <span>Consistent 10 cm cut &amp; custom mm specs on demand</span>
+                </li>
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>
+                  <span>Standard GG packs or OEM / private label bags</span>
+                </li>
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+                  <span>40ft reefer containers · FOB &amp; CIF shipping terms</span>
+                </li>
+              </ul>
+              <p class="stack-actions">
+                <a class="btn btn-yellow" data-wa="international" href="#intl-form">
+                  <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
+                  Chat Export Desk on WhatsApp
+                </a>
+              </p>
+            </div>
+            <img class="contact-aside-art" src="assets/images/hero-carton.png?v=2" alt="GG Global Foods 10 cm French fries carton">
           </aside>
         </div>
       </div>
@@ -243,21 +393,22 @@
         <a class="logo" href="index.html#inicio">
           <img src="assets/images/logo.png" alt="GG Global Foods">
         </a>
-        <p>Importación y distribución al mayor de papas fritas congeladas en Venezuela.</p>
+        <p data-i18n="footer.desc">Importación y distribución al mayor de papas fritas congeladas en Venezuela.</p>
       </div>
       <div>
-        <h2>Navegación:</h2>
+        <h2 data-i18n="footer.nav">Navegación:</h2>
         <ul>
-          <li><a href="index.html#inicio">Inicio</a></li>
-          <li><a href="nosotros.html">Nosotros</a></li>
-          <li><a href="producto.html">Producto</a></li>
-          <li><a href="index.html#inspiracion">Inspiración</a></li>
-          <li><a href="index.html#distribucion">Distribución</a></li>
-          <li><a href="comprar.html">Comprar</a></li>
+          <li><a href="index.html#inicio" data-i18n="nav.home">Inicio</a></li>
+          <li><a href="nosotros.html" data-i18n="nav.about">Nosotros</a></li>
+          <li><a href="producto.html" data-i18n="nav.product">Producto</a></li>
+          <li><a href="index.html#inspiracion" data-i18n="nav.inspiration">Inspiración</a></li>
+          <li><a href="index.html#distribucion" data-i18n="nav.distribution">Distribución</a></li>
+          <li><a href="comprar.html" data-i18n="nav.buy">Comprar</a></li>
+          <li><a href="comprar.html?tab=international" data-i18n="nav.intl">International Sales</a></li>
         </ul>
       </div>
       <div>
-        <h2>Redes sociales:</h2>
+        <h2 data-i18n="footer.social">Redes sociales:</h2>
         <ul>
           <!-- TODO: real profile URL -->
           <li><a href="#">Instagram</a></li>
@@ -268,13 +419,14 @@
       </div>
     </div>
     <div class="wrap legal">
-      <p>© 2026 GG Global Foods. Todos los derechos reservados.</p>
-      <p>Powered with 💜 by <a href="https://www.untitledtechcompany.io/" target="_blank" rel="noopener noreferrer">Untitled Tech Company</a></p>
+      <p data-i18n="footer.rights">© 2026 GG Global Foods. Todos los derechos reservados.</p>
+      <p><span data-i18n="footer.powered">Desarrollado con 💜 por</span> <a href="https://www.untitledtechcompany.io/" target="_blank" rel="noopener noreferrer">Untitled Tech Company</a></p>
     </div>
   </footer>
-  <a class="wa-float" data-wa="comprar" href="#buy-form" aria-label="Escríbenos por WhatsApp">
+  <a class="wa-float" data-wa="comprar" href="#buy-form" data-i18n-aria="wa.float.aria" aria-label="Escríbenos por WhatsApp">
     <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
   </a>
-  <script src="js/main.js?v=22"></script>
+  <script src="js/i18n.js?v=1"></script>
+  <script src="js/main.js?v=23"></script>
 </body>
 </html>

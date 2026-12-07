@@ -4,24 +4,32 @@ const WA_MESSAGES = {
   general: "¡Hola, GG Global Foods! Me gustaría recibir información sobre sus productos.",
   producto: "¡Hola! Quisiera conocer las presentaciones y precios de sus papas fritas congeladas.",
   distribucion: "¡Hola! Estoy interesado en comercializar las papas GG en mi negocio. Quisiera recibir información sobre las condiciones de compra al mayor.",
-  comprar: "¡Hola, GG Global Foods! Quiero comprar sus papas fritas congeladas y saber cómo coordinar la entrega en mi ciudad."
+  comprar: "¡Hola, GG Global Foods! Quiero comprar sus papas fritas congeladas y saber cómo coordinar la entrega en mi ciudad.",
+  international: "Hello GG Global Foods International Sales! I am interested in importing/ordering your 10 cm frozen French fries."
 };
+
+function tText(key, vars, fallback = "") {
+  const out = window.GG_I18N ? window.GG_I18N.t(key, vars) : "";
+  return out || fallback;
+}
 
 function wireWhatsApp() {
   const path = window.location.pathname;
   document.querySelectorAll("[data-wa]").forEach((link) => {
     const key = link.getAttribute("data-wa");
-    const message = WA_MESSAGES[key];
+    const message = key === "international"
+      ? WA_MESSAGES.international
+      : tText(`rt.wa.${key}`, null, WA_MESSAGES[key] || "");
     if (!message) return;
     if (WHATSAPP_E164) {
       link.href = "https://wa.me/" + WHATSAPP_E164 + "?text=" + encodeURIComponent(message);
       link.target = "_blank";
       link.rel = "noopener noreferrer";
     } else {
-      if (key === "comprar") {
-        link.href = path.endsWith("/comprar.html") && document.getElementById("buy-form")
-          ? "#buy-form"
-          : "comprar.html";
+      if (key === "comprar" || key === "international") {
+        link.href = path.endsWith("/comprar.html")
+          ? (key === "international" ? "#intl-form" : "#buy-form")
+          : (key === "international" ? "comprar.html?tab=international" : "comprar.html");
       } else {
         link.href = path.endsWith("/contacto.html") && document.getElementById("contact-form")
           ? "#contact-form"
@@ -374,7 +382,7 @@ function wireMessageForm(formId, buildMessage) {
       if (!navigator.clipboard) return;
       navigator.clipboard.writeText(summaryEl.textContent || "").then(() => {
         const original = copyBtn.textContent;
-        copyBtn.textContent = "¡Mensaje copiado!";
+        copyBtn.textContent = formId === "intl-form" ? "Message copied!" : tText("rt.copied", null, "¡Mensaje copiado!");
         setTimeout(() => {
           copyBtn.textContent = original;
         }, 2000);
@@ -387,22 +395,31 @@ function wireMessageForm(formId, buildMessage) {
 
 function wireContactForm() {
   wireMessageForm("contact-form", (data) => {
-    const lines = [
-      "¡Hola, GG Global Foods! Me interesa información al mayor:",
-      `• Nombre: ${String(data.get("nombre") || "").trim()}`,
-      `• Negocio: ${String(data.get("negocio") || "").trim()}`,
-      `• Tipo: ${String(data.get("tipo") || "").trim()}`,
-      `• Presentación: ${String(data.get("presentacion") || "").trim()}`
-    ];
+    const isEn = window.GG_I18N?.getLang() === "en";
+    const lines = isEn
+      ? [
+          "Hello GG Global Foods! I'm interested in wholesale information:",
+          `• Name: ${String(data.get("nombre") || "").trim()}`,
+          `• Business: ${String(data.get("negocio") || "").trim()}`,
+          `• Type: ${String(data.get("tipo") || "").trim()}`,
+          `• Pack size: ${String(data.get("presentacion") || "").trim()}`
+        ]
+      : [
+          "¡Hola, GG Global Foods! Me interesa información al mayor:",
+          `• Nombre: ${String(data.get("nombre") || "").trim()}`,
+          `• Negocio: ${String(data.get("negocio") || "").trim()}`,
+          `• Tipo: ${String(data.get("tipo") || "").trim()}`,
+          `• Presentación: ${String(data.get("presentacion") || "").trim()}`
+        ];
     const ciudad = String(data.get("ciudad") || "").trim();
     const mensaje = String(data.get("mensaje") || "").trim();
-    if (ciudad) lines.push(`• Ubicación: ${ciudad}`);
-    if (mensaje) lines.push(`• Detalles: ${mensaje}`);
+    if (ciudad) lines.push(`• ${isEn ? "Location" : "Ubicación"}: ${ciudad}`);
+    if (mensaje) lines.push(`• ${isEn ? "Details" : "Detalles"}: ${mensaje}`);
     return lines.join("\n");
   });
 }
 
-function wireChipGroup(form, group) {
+function wireChipGroup(form, group, focusOnSelect) {
   const input = form.querySelector(`[data-chip-target="${group}"]`);
   const chips = [...form.querySelectorAll(`[data-chip-for="${group}"]`)];
   if (!input || !chips.length) return;
@@ -435,9 +452,9 @@ function wireChipGroup(form, group) {
       }
       input.value = chip.getAttribute("data-chip-value") || "";
       sync(input.value);
-      if (group === "ciudad") {
-        const zone = form.querySelector("[data-zone-input]");
-        if (zone && !zone.value.trim()) zone.focus();
+      if (focusOnSelect) {
+        const nextField = form.querySelector(focusOnSelect);
+        if (nextField && !nextField.value.trim()) nextField.focus();
       }
     });
   });
@@ -445,8 +462,57 @@ function wireChipGroup(form, group) {
   input.addEventListener("input", () => sync(input.value));
 }
 
+function wireGeolocation(form, focusSelector, forceEnglish = false) {
+  const focusInput = form.querySelector(focusSelector);
+  const geoBtn = form.querySelector("[data-geo-btn]");
+  const geoStatus = form.querySelector("[data-geo-status]");
+  const coordsInput = form.querySelector("[data-geo-coords]");
+  if (!geoBtn || !geoStatus || !coordsInput) return;
+
+  const msg = (esKey, enText, vars) => {
+    if (!forceEnglish) return tText(esKey, vars, enText);
+    let out = enText;
+    if (vars) {
+      Object.entries(vars).forEach(([k, v]) => { out = out.replaceAll(`{${k}}`, String(v)); });
+    }
+    return out;
+  };
+
+  geoBtn.addEventListener("click", () => {
+    if (!("geolocation" in navigator)) {
+      geoStatus.textContent = msg("rt.geoUnsupported", "Your browser cannot detect GPS automatically; enter your destination below.");
+      geoStatus.hidden = false;
+      if (focusInput) focusInput.focus();
+      return;
+    }
+
+    geoBtn.disabled = true;
+    geoStatus.textContent = msg("rt.geoRequesting", "Requesting location permission...");
+    geoStatus.hidden = false;
+
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const lat = pos.coords.latitude.toFixed(5);
+        const lng = pos.coords.longitude.toFixed(5);
+        coordsInput.value = `${lat},${lng}`;
+        geoBtn.disabled = false;
+        geoBtn.classList.add("is-located");
+        geoStatus.textContent = msg("rt.geoReady", `GPS ready (${lat}, ${lng}). Map pin will be attached in WhatsApp.`, { lat, lng });
+        if (focusInput && !focusInput.value.trim()) focusInput.focus();
+      },
+      () => {
+        geoBtn.disabled = false;
+        geoStatus.textContent = msg("rt.geoDenied", "GPS was not enabled. Enter your country and city below to coordinate via WhatsApp.");
+        if (focusInput) focusInput.focus();
+      },
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
+    );
+  });
+}
+
 function wireBuyForm() {
   const form = wireMessageForm("buy-form", (data) => {
+    const isEn = window.GG_I18N?.getLang() === "en";
     const perfil = String(data.get("perfil") || "").trim();
     const corte = String(data.get("corte") || "").trim();
     const volumen = String(data.get("volumen") || "").trim();
@@ -457,59 +523,93 @@ function wireBuyForm() {
     const nombre = String(data.get("nombre") || "").trim();
     const mensaje = String(data.get("mensaje") || "").trim();
 
-    const lines = [
-      "¡Hola, GG Global Foods! Quiero hacer una compra / consultar disponibilidad:",
-      `• Perfil: ${perfil || "No especificado"}`,
-      `• Corte / Tipo: ${corte || "Por definir"}`,
-      `• Volumen / Presentación: ${volumen || "Por definir"}`,
-      `• Ubicación: ${ubicacion || "Por confirmar"}`
-    ];
-    if (coords) lines.push(`• Mapa GPS: https://maps.google.com/?q=${coords}`);
-    if (nombre) lines.push(`• Nombre / Local: ${nombre}`);
-    if (mensaje) lines.push(`• Notas: ${mensaje}`);
+    const lines = isEn
+      ? [
+          "Hello GG Global Foods! I want to place an order / check availability:",
+          `• Buyer type: ${perfil || "Not specified"}`,
+          `• Fry cut / type: ${corte || "TBD"}`,
+          `• Pack / Volume: ${volumen || "TBD"}`,
+          `• Location: ${ubicacion || "TBD"}`
+        ]
+      : [
+          "¡Hola, GG Global Foods! Quiero hacer una compra / consultar disponibilidad:",
+          `• Perfil: ${perfil || "No especificado"}`,
+          `• Corte / Tipo: ${corte || "Por definir"}`,
+          `• Volumen / Presentación: ${volumen || "Por definir"}`,
+          `• Ubicación: ${ubicacion || "Por confirmar"}`
+        ];
+    if (coords) lines.push(`• ${isEn ? "GPS Map" : "Mapa GPS"}: https://maps.google.com/?q=${coords}`);
+    if (nombre) lines.push(`• ${isEn ? "Name / Business" : "Nombre / Local"}: ${nombre}`);
+    if (mensaje) lines.push(`• ${isEn ? "Notes" : "Notas"}: ${mensaje}`);
     return lines.join("\n");
   });
   if (!form) return;
 
-  ["perfil", "corte", "volumen", "ciudad"].forEach((group) => wireChipGroup(form, group));
+  ["perfil", "corte", "volumen"].forEach((group) => wireChipGroup(form, group));
+  wireChipGroup(form, "ciudad", "[data-zone-input]");
+  wireGeolocation(form, '[data-chip-target="ciudad"]', false);
+}
 
-  const cityInput = form.querySelector('[data-chip-target="ciudad"]');
-  const geoBtn = form.querySelector("[data-geo-btn]");
-  const geoStatus = form.querySelector("[data-geo-status]");
-  const coordsInput = form.querySelector("[data-geo-coords]");
+function wireIntlForm() {
+  const form = wireMessageForm("intl-form", (data) => {
+    const perfil = String(data.get("intl_perfil") || "").trim();
+    const corte = String(data.get("intl_corte") || "").trim();
+    const volumen = String(data.get("intl_volumen") || "").trim();
+    const pais = String(data.get("intl_pais") || "").trim();
+    const ciudad = String(data.get("intl_ciudad") || "").trim();
+    const coords = String(data.get("coords") || "").trim();
+    const nombre = String(data.get("intl_nombre") || "").trim();
+    const mensaje = String(data.get("intl_mensaje") || "").trim();
 
-  if (geoBtn && geoStatus && coordsInput) {
-    geoBtn.addEventListener("click", () => {
-      if (!("geolocation" in navigator)) {
-        geoStatus.textContent = "Tu navegador no permite detectar GPS automáticamente; escribe tu ciudad y zona abajo.";
-        geoStatus.hidden = false;
-        if (cityInput) cityInput.focus();
-        return;
-      }
+    const lines = [
+      "Hello GG Global Foods International Sales! Export order inquiry:",
+      `• Buyer profile: ${perfil || "Not specified"}`,
+      `• Cut / Spec: ${corte || "10 cm Classic Cut"}`,
+      `• Order volume / Incoterm: ${volumen || "TBD"}`,
+      `• Destination: ${[pais, ciudad].filter(Boolean).join(" — ") || "TBD"}`
+    ];
+    if (coords) lines.push(`• GPS Pin: https://maps.google.com/?q=${coords}`);
+    if (nombre) lines.push(`• Company / Contact: ${nombre}`);
+    if (mensaje) lines.push(`• Notes: ${mensaje}`);
+    return lines.join("\n");
+  });
+  if (!form) return;
 
-      geoBtn.disabled = true;
-      geoStatus.textContent = "Solicitando permiso de ubicación...";
-      geoStatus.hidden = false;
+  ["intl_perfil", "intl_corte", "intl_volumen"].forEach((group) => wireChipGroup(form, group));
+  wireChipGroup(form, "intl_pais", '[name="intl_ciudad"]');
+  wireGeolocation(form, '[data-chip-target="intl_pais"]', true);
+}
 
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const lat = pos.coords.latitude.toFixed(5);
-          const lng = pos.coords.longitude.toFixed(5);
-          coordsInput.value = `${lat},${lng}`;
-          geoBtn.disabled = false;
-          geoBtn.classList.add("is-located");
-          geoStatus.textContent = `Ubicación GPS lista (${lat}, ${lng}). Se incluirá el pin de mapa al ir a WhatsApp.`;
-          if (cityInput && !cityInput.value.trim()) cityInput.focus();
-        },
-        () => {
-          geoBtn.disabled = false;
-          geoStatus.textContent = "No se activó el GPS. Escribe tu ciudad y sector abajo para coordinar por WhatsApp.";
-          if (cityInput) cityInput.focus();
-        },
-        { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
-      );
+function wireBuyTabs() {
+  const tabs = [...document.querySelectorAll("[data-buy-tab]")];
+  const panels = [...document.querySelectorAll("[data-buy-panel]")];
+  const asides = [...document.querySelectorAll("[data-buy-aside]")];
+  if (!tabs.length || !panels.length) return;
+
+  function setTab(name) {
+    tabs.forEach((tab) => {
+      const on = tab.getAttribute("data-buy-tab") === name;
+      tab.classList.toggle("is-active", on);
+      tab.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    panels.forEach((panel) => {
+      panel.hidden = panel.getAttribute("data-buy-panel") !== name;
+    });
+    asides.forEach((aside) => {
+      aside.hidden = aside.getAttribute("data-buy-aside") !== name;
     });
   }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const target = tab.getAttribute("data-buy-tab");
+      if (target) setTab(target);
+    });
+  });
+
+  const params = new URLSearchParams(window.location.search);
+  const wantIntl = params.get("tab") === "international" || window.location.hash === "#international";
+  setTab(wantIntl ? "international" : "national");
 }
 
 function wireHeaderScroll() {
@@ -521,6 +621,7 @@ function wireHeaderScroll() {
 }
 
 wireWhatsApp();
+if (window.GG_I18N) window.GG_I18N.onLangChange(wireWhatsApp);
 wireNav();
 wireHeaderScroll();
 wireActiveSection();
@@ -530,3 +631,5 @@ wireVideoModal();
 wireGalleryModal();
 wireContactForm();
 wireBuyForm();
+wireIntlForm();
+wireBuyTabs();

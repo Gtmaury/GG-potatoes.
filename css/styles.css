@@ -29,6 +29,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -40,6 +41,11 @@ body {
   line-height: 1.55;
   color: var(--ink);
   background: var(--cream);
+  overflow-x: clip;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 img {
@@ -225,6 +231,46 @@ a {
   border-radius: 2px;
   background: var(--yellow);
   pointer-events: none;
+}
+
+.header-actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.lang-btn {
+  min-width: 34px;
+  min-height: 30px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.lang-btn:hover {
+  color: var(--white);
+}
+
+.lang-btn.is-active {
+  background: var(--yellow);
+  color: var(--yellow-ink);
 }
 
 .header-cta {
@@ -1316,6 +1362,7 @@ h2 {
 .contact-hero {
   position: relative;
   z-index: 1;
+  overflow-x: clip;
   background:
     radial-gradient(circle at 80% 40%, rgba(74, 124, 212, 0.22), transparent 36%),
     var(--red);
@@ -1345,6 +1392,7 @@ h2 {
 .contact-body {
   position: relative;
   display: flow-root;
+  overflow-x: clip;
   padding: 0 0 132px;
 }
 
@@ -1357,9 +1405,15 @@ h2 {
   box-shadow: var(--shadow);
   padding: 40px;
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   gap: 32px;
   align-items: stretch;
+}
+
+.contact-form-pane,
+.contact-form-pane > [data-buy-panel],
+.contact-aside {
+  min-width: 0;
 }
 
 .contact-form-pane h2 {
@@ -1372,14 +1426,59 @@ h2 {
   margin: 0 0 28px;
 }
 
+.buy-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 6px;
+  margin-bottom: 24px;
+  border-radius: 18px;
+  background: var(--cream);
+  border: 1.5px solid var(--line-cream);
+}
+
+.buy-mode-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 13px;
+  background: transparent;
+  color: var(--red-ink);
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.buy-mode-tab .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.buy-mode-tab:hover {
+  background: rgba(25, 41, 74, 0.08);
+}
+
+.buy-mode-tab.is-active {
+  background: var(--red-ink);
+  color: var(--white);
+  box-shadow: 0 8px 18px rgba(25, 41, 74, 0.18);
+}
+
 .contact-form {
   display: grid;
   gap: 16px;
+  min-width: 0;
 }
 
 .buy-loc-box {
   display: grid;
   gap: 10px;
+  min-width: 0;
   padding: 14px 16px;
   border-radius: 16px;
   background: var(--cream);
@@ -1469,6 +1568,7 @@ h2 {
 .buy-step {
   display: grid;
   gap: 8px;
+  min-width: 0;
 }
 
 .buy-step-label {
@@ -1485,13 +1585,15 @@ h2 {
 
 .form-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 16px;
+  min-width: 0;
 }
 
 .field {
   display: grid;
   gap: 6px;
+  min-width: 0;
 }
 
 .field span {
@@ -1505,6 +1607,8 @@ h2 {
 .field textarea,
 .buy-chip-input {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   font-family: inherit;
   font-size: 15px;
   color: var(--ink);
@@ -1623,7 +1727,7 @@ h2 {
 
 @media (max-width: 980px) {
   .contact-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 26px;
   }
 
@@ -1634,11 +1738,17 @@ h2 {
 
 @media (max-width: 640px) {
   .form-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .contact-card {
     padding: 20px;
+  }
+
+  .contact-form .btn {
+    max-width: 100%;
+    padding: 11px 16px;
+    font-size: 14.5px;
   }
 }
 
@@ -1861,7 +1971,7 @@ h2 {
     order: 3;
   }
 
-  .header-cta {
+  .header-actions {
     order: 2;
     margin-left: auto;
   }
@@ -2205,7 +2315,11 @@ h2 {
   }
 
   .nav-toggle {
-    margin-left: auto;
+    margin-left: 4px;
+  }
+
+  .buy-mode-tabs {
+    grid-template-columns: 1fr;
   }
 
   .site-header::after {
